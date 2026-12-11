@@ -179,7 +179,7 @@
 
     <section class="welcome">
         <p>WELCOME TO VERIQO</p>
-        <h1>Your Dashboard</h1>
+        <h1 id="welcomeName">Your Dashboard</h1>
     </section>
 
     <section class="wallet">
@@ -226,7 +226,8 @@
 
     <section class="account">
         <h2>My Account</h2>
-        <p id="userEmail">Loading account...</p>
+        <p id="userFullName">Loading name...</p>
+        <p id="userEmail">Loading email...</p>
     </section>
 
 </main>
@@ -256,8 +257,29 @@ async function loadDashboard() {
             return;
         }
 
+        const user = data.session.user;
+
+        // Get the user's profile
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("full_name, email")
+                .eq("id", user.id)
+                .maybeSingle();
+
+        if (profileError) throw profileError;
+
+        const fullName =
+            profile?.full_name || "VERIQO User";
+
+        document.getElementById("welcomeName").textContent =
+            "Welcome, " + fullName + "!";
+
+        document.getElementById("userFullName").textContent =
+            "Full Name: " + fullName;
+
         document.getElementById("userEmail").textContent =
-            data.session.user.email;
+            "Email: " + user.email;
 
         message.style.display = "none";
         dashboard.style.display = "block";
@@ -267,7 +289,7 @@ async function loadDashboard() {
         message.textContent =
             "Unable to load your account. Please try again.";
 
-        console.error(error);
+        console.error("Dashboard error:", error);
     }
 }
 
