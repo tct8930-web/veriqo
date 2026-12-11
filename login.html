@@ -176,45 +176,69 @@
         const loginButton = document.getElementById("loginButton");
 
         loginForm.addEventListener("submit", async function(event) {
+
             event.preventDefault();
 
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value;
+            const email =
+                document.getElementById("email").value.trim();
+
+            const password =
+                document.getElementById("password").value;
 
             if (typeof supabaseClient === "undefined") {
-                message.textContent = "Connection error. Please try again.";
+
+                message.textContent =
+                    "Connection error. Please try again.";
+
                 message.style.color = "red";
                 return;
             }
 
             loginButton.disabled = true;
             loginButton.textContent = "Signing in...";
-            message.textContent = "Please wait...";
+
+            message.textContent = "Checking your account...";
             message.style.color = "#243447";
 
             try {
+
                 const { data, error } =
                     await supabaseClient.auth.signInWithPassword({
+
                         email: email,
                         password: password
+
                     });
 
                 if (error) {
                     throw error;
                 }
 
-                message.textContent = "Login successful! Your account is connected.";
+                if (!data.session) {
+                    throw new Error(
+                        "Login completed, but no active session was returned."
+                    );
+                }
+
+                message.textContent =
+                    "Login successful! Opening your dashboard...";
+
                 message.style.color = "green";
 
+                window.location.href = "dashboard.html";
+
             } catch (error) {
+
                 message.textContent =
                     error.message || "Login failed. Please try again.";
+
                 message.style.color = "red";
 
-            } finally {
                 loginButton.disabled = false;
                 loginButton.textContent = "Login";
+
             }
+
         });
     </script>
 
