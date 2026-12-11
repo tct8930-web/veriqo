@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F5F1E8">
+
+    <title>VERIQO - Digital Verification Hub</title>
+
+    <meta name="description" content="VERIQO is your digital verification hub for virtual numbers and supported SMS verification services.">
+
+    <style>
+        :root {
+            --cotton: #F5F1E8;
+            --navy: #243447;
+            --navy-dark: #172535;
+            --gold: #B99A72;
+            --white: #FFFFFF;
+            --text: #39485A;
+            --muted: #78818B;
+            --border: #E5DED1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--cotton);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            background: var(--cotton);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--navy);
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .header-text {
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px 90px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: #EAE2D5;
+            color: var(--navy);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 7vw, 55px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+            color: var(--navy);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            max-width: 550px;
+            margin: 0 auto 32px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            padding: 15px 32px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .primary-btn:hover {
+            background: var(--navy-dark);
+            transform: translateY(-2px);
+        }
+
+        .services {
+            padding: 55px 7% 85px;
+            text-align: center;
+            background: #FFFFFF;
+        }
+
+        .section-label {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .services h2 {
+            font-size: 30px;
+            margin: 10px 0 12px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            margin-bottom: 35px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .service-card {
+            background: var(--cotton);
+            border: 1px solid var(--border);
+            padding: 30px 22px;
+            border-radius: 16px;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--navy);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .about {
+            padding: 75px 20px;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .about p {
+            max-width: 600px;
+            margin: auto;
+            color: var(--muted);
+        }
+
+        footer {
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .header-text {
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 75px 20px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="logo">VERIQ<span>O</span></div>
+        <div class="header-text">Digital Verification Hub</div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-label">
+            YOUR DIGITAL VERIFICATION HUB
+        </div>
+
+        <h1>
+            Verification Made
+            <span>Simple.</span>
+        </h1>
+
+        <p>
+            Welcome to VERIQO. Explore digital verification
+            services, supported virtual numbers and a simple
+            way to manage your account.
+        </p>
+
+        <button class="primary-btn"
+            onclick="alert('Registration is coming soon!')">
+            Get Started
+        </button>
+
+    </section>
+
+
+    <!-- SERVICES SECTION -->
+
+    <section class="services">
+
+        <div class="section-label">WHAT WE OFFER</div>
+
+        <h2>Explore Our Services</h2>
+
+        <p class="section-description">
+            Digital services designed around simplicity and security.
+        </p>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+
+                <div class="service-icon">✓</div>
+
+                <h3>SMS Verification</h3>
+
+                <p>
+                    Access supported SMS verification services
+                    through approved providers.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">#</div>
+
+                <h3>Virtual Numbers</h3>
+
+                <p>
+                    Explore available virtual number services
+                    and supported countries.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">◇</div>
+
+                <h3>Secure Account</h3>
+
+                <p>
+                    Manage your account and keep track of
+                    your verification activity.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about">
+
+        <h2>Welcome to VERIQO</h2>
+
+        <p>
+            Our goal is to make digital verification services
+            simple, accessible and easy to manage.
+            We are building a platform focused on convenience
+            and reliable service.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 <span>VERIQO</span>.
+            All rights reserved.
+        </p>
+
+        <p>Your Digital Verification Hub.</p>
+
+    </footer>
+
+</body>
+</html>
