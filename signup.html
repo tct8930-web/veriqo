@@ -86,6 +86,11 @@
             cursor: pointer;
         }
 
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
         .links {
             text-align: center;
             margin-top: 20px;
@@ -158,9 +163,11 @@
                 required
             >
 
-            <button type="submit">Create Account</button>
+            <button type="submit" id="signupButton">
+                Create Account
+            </button>
 
-            <p id="message" role="status"></p>
+            <p id="message" role="status" aria-live="polite"></p>
 
         </form>
 
@@ -172,6 +179,80 @@
         </div>
 
     </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+
+    <script>
+        const signupForm = document.getElementById("signupForm");
+        const message = document.getElementById("message");
+        const signupButton = document.getElementById("signupButton");
+
+        signupForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById("fullname").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                message.textContent = "Passwords do not match.";
+                message.style.color = "red";
+                return;
+            }
+
+            if (password.length < 8) {
+                message.textContent = "Password must contain at least 8 characters.";
+                message.style.color = "red";
+                return;
+            }
+
+            if (typeof supabaseClient === "undefined") {
+                message.textContent = "Connection error. Please try again later.";
+                message.style.color = "red";
+                return;
+            }
+
+            signupButton.disabled = true;
+            signupButton.textContent = "Creating account...";
+            message.textContent = "Please wait...";
+            message.style.color = "#243447";
+
+            try {
+                const { data, error } = await supabaseClient.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: {
+                        data: {
+                            full_name: fullName
+                        }
+                    }
+                });
+
+                if (error) {
+                    throw error;
+                }
+
+                if (data.session) {
+                    message.textContent = "Your account has been created successfully!";
+                } else {
+                    message.textContent = "Account created! Please check your email for a verification link.";
+                }
+
+                message.style.color = "green";
+                signupForm.reset();
+
+            } catch (error) {
+                message.textContent = error.message || "Registration failed. Please try again.";
+                message.style.color = "red";
+
+            } finally {
+                signupButton.disabled = false;
+                signupButton.textContent = "Create Account";
+            }
+        });
+    </script>
 
 </body>
 </html>
