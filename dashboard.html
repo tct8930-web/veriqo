@@ -8,6 +8,10 @@
 
     <title>Dashboard | VERIQO</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
             --cotton: #F5F1E8;
@@ -29,140 +33,274 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: var(--cotton);
+            font-family: 'DM Sans', sans-serif;
+            background:
+                radial-gradient(circle at 10% 5%, rgba(185,154,114,.10), transparent 28%),
+                var(--cotton);
             color: var(--navy);
+            min-height: 100vh;
+        }
+
+        button, input {
+            font-family: inherit;
         }
 
         header {
-            padding: 20px 7%;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1180px;
+            margin: auto;
+            padding: 17px 25px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid var(--border);
+            gap: 15px;
         }
 
         .logo {
             font-size: 25px;
             font-weight: 800;
             letter-spacing: 2px;
+            color: var(--navy);
         }
 
         .logo span {
             color: var(--gold);
         }
 
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .account-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
         .logout {
             background: var(--navy);
             color: white;
             border: none;
-            padding: 10px 17px;
-            border-radius: 8px;
+            padding: 11px 19px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
             cursor: pointer;
+            transition: .2s;
+        }
+
+        .logout:hover {
+            background: var(--navy-dark);
         }
 
         main {
-            max-width: 1050px;
+            max-width: 1180px;
             margin: auto;
-            padding: 35px 20px;
+            padding: 38px 25px 60px;
         }
 
         .welcome {
             margin-bottom: 25px;
         }
 
-        .welcome p {
-            color: var(--muted);
-            font-size: 14px;
-            margin-bottom: 5px;
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 9px;
         }
 
         .welcome h1 {
-            font-size: 27px;
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .welcome-description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #FFFDF9;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 26px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .notice-icon {
+            font-size: 19px;
+            flex-shrink: 0;
         }
 
         .wallet {
-            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(125deg, #243447, #172535 75%);
             color: white;
-            padding: 28px;
-            border-radius: 18px;
-            margin-bottom: 35px;
+            padding: 31px;
+            border-radius: 22px;
+            margin-bottom: 39px;
+            box-shadow: 0 17px 38px rgba(23,37,53,.16);
+        }
+
+        .wallet::before {
+            content: "";
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            border: 1px solid rgba(185,154,114,.22);
+            border-radius: 50%;
+            right: -100px;
+            top: -150px;
+        }
+
+        .wallet::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 1px solid rgba(185,154,114,.15);
+            border-radius: 50%;
+            right: -55px;
+            top: -105px;
+        }
+
+        .wallet-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .wallet-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
         }
 
         .wallet-label {
             color: #E5DED1;
-            font-size: 13px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .wallet-badge {
+            color: #E9D8BB;
+            background: rgba(185,154,114,.15);
+            border: 1px solid rgba(185,154,114,.35);
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .5px;
         }
 
         .balance {
-            font-size: 34px;
-            font-weight: bold;
-            margin: 12px 0 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 39px;
+            font-weight: 700;
+            margin: 17px 0 9px;
             overflow-wrap: anywhere;
         }
 
         .wallet-note {
             font-size: 12px;
-            color: #E5DED1;
-            line-height: 1.6;
+            color: #D8DFE6;
+            line-height: 1.7;
         }
 
         .fund-box {
-            margin-top: 25px;
-            padding-top: 22px;
-            border-top: 1px solid rgba(255,255,255,0.2);
+            margin-top: 29px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,.16);
         }
 
-        .fund-box h3 {
-            font-size: 17px;
+        .fund-box h2 {
+            font-size: 18px;
+            color: white;
             margin-bottom: 8px;
         }
 
         .fund-box > p {
-            color: #E5DED1;
-            font-size: 13px;
-            line-height: 1.6;
-            margin-bottom: 15px;
+            color: #D8DFE6;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 17px;
+            max-width: 520px;
+        }
+
+        .fund-controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .fund-input {
-            width: 100%;
+            flex: 1;
+            min-width: 180px;
             max-width: 360px;
-            display: block;
-            padding: 14px;
+            padding: 15px;
+            background: rgba(255,255,255,.98);
+            color: var(--navy);
             border: 1px solid var(--border);
-            border-radius: 9px;
-            font-size: 16px;
+            border-radius: 11px;
+            font-size: 15px;
             outline: none;
-            margin-bottom: 12px;
         }
 
         .fund-input:focus {
             border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(185,154,114,.2);
         }
 
         .fund-button {
-            width: 100%;
-            max-width: 360px;
-            padding: 14px;
-            background: var(--gold);
+            padding: 15px 22px;
+            background: linear-gradient(110deg, #D3B58D, #B99A72);
             color: var(--navy-dark);
             border: none;
-            border-radius: 9px;
-            font-size: 15px;
-            font-weight: bold;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 800;
             cursor: pointer;
+            transition: .2s;
+        }
+
+        .fund-button:hover {
+            transform: translateY(-2px);
         }
 
         .fund-button:disabled {
-            opacity: 0.6;
+            opacity: .6;
             cursor: not-allowed;
+            transform: none;
         }
 
         #paymentMessage {
-            margin-top: 12px;
-            font-size: 13px;
-            line-height: 1.6;
+            margin-top: 13px;
+            font-size: 12px;
+            line-height: 1.7;
             overflow-wrap: anywhere;
         }
 
@@ -174,54 +312,113 @@
             color: #BCE8CC;
         }
 
-        h2 {
-            font-size: 21px;
-            margin-bottom: 18px;
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 19px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--navy);
+        }
+
+        .section-caption {
+            color: var(--muted);
+            font-size: 11px;
         }
 
         .service-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
         }
 
         .service {
             background: white;
-            padding: 22px;
+            padding: 23px 20px;
             border: 1px solid var(--border);
-            border-radius: 14px;
+            border-radius: 17px;
+            min-height: 170px;
+            box-shadow: 0 5px 17px rgba(36,52,71,.035);
+            transition: .2s;
+        }
+
+        .service:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(36,52,71,.07);
+            border-color: #D5C4A9;
         }
 
         .service-icon {
-            font-size: 25px;
-            margin-bottom: 12px;
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F7F2E9;
+            border-radius: 13px;
+            font-size: 22px;
+            margin-bottom: 16px;
         }
 
         .service h3 {
-            font-size: 16px;
-            margin-bottom: 7px;
+            font-size: 14px;
+            color: var(--navy);
+            margin-bottom: 8px;
         }
 
         .service p {
-            font-size: 13px;
+            font-size: 11px;
             color: var(--muted);
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
-        .account,
-        .transactions {
-            margin-top: 30px;
+        .lower-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 17px;
+            margin-top: 28px;
+        }
+
+        .panel {
             background: white;
-            padding: 20px;
-            border-radius: 14px;
+            padding: 23px;
+            border-radius: 17px;
             border: 1px solid var(--border);
+            box-shadow: 0 5px 17px rgba(36,52,71,.035);
+            min-width: 0;
         }
 
-        .account p {
-            font-size: 14px;
+        .panel h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin-bottom: 19px;
+            color: var(--navy);
+        }
+
+        .account-line {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
             color: var(--muted);
-            margin-top: 8px;
+            font-size: 13px;
+            line-height: 1.6;
             overflow-wrap: anywhere;
+        }
+
+        .account-line:last-child {
+            border-bottom: none;
+        }
+
+        .account-line strong {
+            display: block;
+            color: var(--navy);
+            font-size: 11px;
+            margin-bottom: 4px;
+            letter-spacing: .4px;
         }
 
         .transaction {
@@ -238,47 +435,118 @@
         }
 
         .transaction h3 {
-            font-size: 14px;
+            font-size: 13px;
+            color: var(--navy);
             margin-bottom: 5px;
         }
 
         .transaction p {
-            font-size: 12px;
+            font-size: 11px;
             color: var(--muted);
+            line-height: 1.6;
         }
 
         .transaction-amount {
-            font-weight: bold;
-            font-size: 14px;
+            font-weight: 800;
+            font-size: 13px;
             white-space: nowrap;
         }
 
         .empty {
             color: var(--muted);
-            font-size: 14px;
-            line-height: 1.6;
+            font-size: 12px;
+            line-height: 1.7;
+            padding: 7px 0;
         }
 
         #message {
             text-align: center;
-            padding: 40px 15px;
+            padding: 55px 20px;
+            color: var(--muted);
+            font-size: 14px;
             overflow-wrap: anywhere;
         }
 
-        .notice {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 25px;
+        footer {
+            text-align: center;
             color: var(--muted);
-            font-size: 13px;
-            line-height: 1.6;
+            font-size: 11px;
+            padding: 25px 15px;
         }
 
-        @media (min-width: 700px) {
+        @media (max-width: 850px) {
             .service-grid {
-                grid-template-columns: repeat(4, 1fr);
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .lower-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .header-inner {
+                padding: 15px 17px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .account-label {
+                display: none;
+            }
+
+            .logout {
+                padding: 10px 14px;
+            }
+
+            main {
+                padding: 29px 16px 45px;
+            }
+
+            .welcome h1 {
+                font-size: 29px;
+            }
+
+            .wallet {
+                padding: 24px 20px;
+                border-radius: 18px;
+            }
+
+            .balance {
+                font-size: 33px;
+            }
+
+            .fund-controls {
+                flex-direction: column;
+            }
+
+            .fund-input,
+            .fund-button {
+                width: 100%;
+                max-width: none;
+            }
+
+            .service-grid {
+                gap: 11px;
+            }
+
+            .service {
+                padding: 17px 14px;
+                min-height: 165px;
+            }
+
+            .section-heading h2 {
+                font-size: 21px;
+            }
+
+            .panel {
+                padding: 19px 16px;
+            }
+
+            .transaction {
+                align-items: flex-start;
             }
         }
     </style>
@@ -287,67 +555,100 @@
 <body>
 
 <header>
-    <div class="logo">VERIQ<span>O</span></div>
+    <div class="header-inner">
 
-    <button class="logout" id="logoutBtn">
-        Log Out
-    </button>
+        <div class="logo">VERIQ<span>O</span></div>
+
+        <div class="header-right">
+            <span class="account-label">Your account</span>
+
+            <button class="logout" id="logoutBtn">
+                Log Out
+            </button>
+        </div>
+
+    </div>
 </header>
 
 <main id="dashboard" style="display:none;">
 
     <section class="welcome">
-        <p>WELCOME TO VERIQO</p>
+        <p class="eyebrow">YOUR VERIQO SPACE</p>
+
         <h1 id="welcomeName">Your Dashboard</h1>
+
+        <p class="welcome-description">
+            Manage your account, wallet and verification services
+            from one place.
+        </p>
     </section>
 
     <div class="notice">
-        VERIQO is currently being developed. Wallet payments are
-        being tested and deposits will not become spendable until
-        payment verification is completed.
+        <span class="notice-icon">✦</span>
+
+        <span>
+            VERIQO is currently under development. Wallet payments
+            are being tested. Deposits will not become spendable
+            until payment verification and the wallet crediting
+            process are securely completed.
+        </span>
     </div>
 
     <section class="wallet">
 
-        <p class="wallet-label">WALLET BALANCE</p>
+        <div class="wallet-content">
 
-        <div class="balance" id="walletBalance">
-            ₦0.00
-        </div>
+            <div class="wallet-top">
+                <p class="wallet-label">YOUR WALLET BALANCE</p>
 
-        <p class="wallet-note" id="walletNote">
-            Your VERIQO wallet balance.
-        </p>
+                <span class="wallet-badge">
+                    NGN WALLET
+                </span>
+            </div>
 
-        <div class="fund-box">
+            <div class="balance" id="walletBalance">
+                ₦0.00
+            </div>
 
-            <h3>Fund Your Wallet</h3>
-
-            <p>
-                Enter the amount you want to use for a test payment.
-                Amounts are in Nigerian naira.
+            <p class="wallet-note" id="walletNote">
+                Your VERIQO wallet balance.
             </p>
 
-            <input
-                type="number"
-                id="fundAmount"
-                class="fund-input"
-                placeholder="Enter amount (₦)"
-                min="100"
-                max="1000000"
-                step="1"
-                inputmode="numeric"
-            >
+            <div class="fund-box">
 
-            <button
-                type="button"
-                class="fund-button"
-                id="fundWalletBtn"
-            >
-                Continue to Test Payment
-            </button>
+                <h2>Fund Your Wallet</h2>
 
-            <p id="paymentMessage" aria-live="polite"></p>
+                <p>
+                    Enter an amount to start a test payment.
+                    Amounts are in Nigerian naira.
+                </p>
+
+                <div class="fund-controls">
+
+                    <input
+                        type="number"
+                        id="fundAmount"
+                        class="fund-input"
+                        placeholder="Enter amount (₦)"
+                        min="100"
+                        max="1000000"
+                        step="1"
+                        inputmode="numeric"
+                    >
+
+                    <button
+                        type="button"
+                        class="fund-button"
+                        id="fundWalletBtn"
+                    >
+                        Continue to Test Payment →
+                    </button>
+
+                </div>
+
+                <p id="paymentMessage" aria-live="polite"></p>
+
+            </div>
 
         </div>
 
@@ -355,7 +656,10 @@
 
     <section>
 
-        <h2>Our Services</h2>
+        <div class="section-heading">
+            <h2>Our Services</h2>
+            <span class="section-caption">VERIQO SERVICES</span>
+        </div>
 
         <div class="service-grid">
 
@@ -363,7 +667,8 @@
                 <div class="service-icon">📱</div>
                 <h3>Virtual Numbers</h3>
                 <p>
-                    Explore supported virtual number services.
+                    Explore available virtual number services
+                    when supported suppliers are connected.
                 </p>
             </div>
 
@@ -371,15 +676,17 @@
                 <div class="service-icon">💬</div>
                 <h3>SMS Inbox</h3>
                 <p>
-                    View verification messages from supported services.
+                    View verification messages for supported
+                    services when available.
                 </p>
             </div>
 
             <div class="service">
                 <div class="service-icon">💳</div>
-                <h3>Fund Wallet</h3>
+                <h3>Wallet Funding</h3>
                 <p>
-                    Prepare your wallet for future deposits.
+                    Prepare your wallet for future verified
+                    deposits.
                 </p>
             </div>
 
@@ -387,7 +694,8 @@
                 <div class="service-icon">📋</div>
                 <h3>Transactions</h3>
                 <p>
-                    View your recent wallet activity below.
+                    Keep track of your recent wallet activity
+                    and transaction records.
                 </p>
             </div>
 
@@ -395,30 +703,50 @@
 
     </section>
 
-    <section class="transactions">
+    <div class="lower-grid">
 
-        <h2>Recent Transactions</h2>
+        <section class="panel">
 
-        <div id="transactionList">
-            <p class="empty">Loading transactions...</p>
-        </div>
+            <h2>Recent Transactions</h2>
 
-    </section>
+            <div id="transactionList">
+                <p class="empty">Loading transactions...</p>
+            </div>
 
-    <section class="account">
+        </section>
 
-        <h2>My Account</h2>
+        <section class="panel">
 
-        <p id="userFullName">Loading name...</p>
-        <p id="userEmail">Loading email...</p>
+            <h2>My Account</h2>
 
-    </section>
+            <div class="account-line">
+                <strong>FULL NAME</strong>
+                <span id="userFullName">Loading name...</span>
+            </div>
+
+            <div class="account-line">
+                <strong>EMAIL ADDRESS</strong>
+                <span id="userEmail">Loading email...</span>
+            </div>
+
+            <div class="account-line">
+                <strong>ACCOUNT</strong>
+                VERIQO Member
+            </div>
+
+        </section>
+
+    </div>
 
 </main>
 
 <div id="message">
     Checking your account...
 </div>
+
+<footer>
+    © 2026 VERIQO. Your Digital Verification Hub.
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -471,10 +799,10 @@ async function loadDashboard() {
             "Welcome, " + fullName + "!";
 
         document.getElementById("userFullName").textContent =
-            "Full Name: " + fullName;
+            fullName;
 
         document.getElementById("userEmail").textContent =
-            "Email: " + (profile?.email || currentUser.email);
+            profile?.email || currentUser.email || "Not available";
 
         // 3. Retrieve the user's wallet balance
         const { data: wallet, error: walletError } =
@@ -546,10 +874,13 @@ async function loadDashboard() {
 
                 const heading = document.createElement("h3");
 
+                const transactionType =
+                    transaction.type || "transaction";
+
                 heading.textContent =
                     transaction.description ||
-                    transaction.type.charAt(0).toUpperCase() +
-                    transaction.type.slice(1);
+                    transactionType.charAt(0).toUpperCase() +
+                    transactionType.slice(1);
 
                 const date = document.createElement("p");
 
@@ -570,8 +901,8 @@ async function loadDashboard() {
                 amount.className = "transaction-amount";
 
                 const sign =
-                    transaction.type === "deposit" ||
-                    transaction.type === "refund"
+                    transactionType === "deposit" ||
+                    transactionType === "refund"
                         ? "+"
                         : "-";
 
@@ -590,7 +921,7 @@ async function loadDashboard() {
         }
 
         // 5. Handle a return from Paystack.
-        // A return is NOT proof of a successful payment.
+        // Returning from checkout is NOT proof of payment.
         const params = new URLSearchParams(window.location.search);
         const reference = params.get("reference");
 
