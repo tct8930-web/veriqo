@@ -8,6 +8,10 @@
 
     <title>Login | VERIQO</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
     <style>
         * {
             box-sizing: border-box;
@@ -15,154 +19,333 @@
             padding: 0;
         }
 
+        :root {
+            --cream: #F5F1E8;
+            --navy: #243447;
+            --navy-dark: #172535;
+            --gold: #B99A72;
+            --text: #39485A;
+            --muted: #78818B;
+            --border: #E5DED1;
+            --white: #FFFFFF;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #F5F1E8;
-            color: #243447;
+            font-family: 'DM Sans', sans-serif;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(185,154,114,.15), transparent 30%),
+                radial-gradient(circle at 90% 90%, rgba(36,52,71,.08), transparent 35%),
+                var(--cream);
+            color: var(--text);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 25px 18px;
         }
 
-        .login-box {
+        .login-wrapper {
             width: 100%;
-            max-width: 420px;
-            background: #FFFFFF;
-            padding: 32px 25px;
-            border-radius: 18px;
-            box-shadow: 0 8px 30px rgba(36,52,71,.08);
+            max-width: 460px;
         }
 
-        .logo {
-            font-size: 28px;
-            font-weight: 800;
+        .brand {
             text-align: center;
-            letter-spacing: 2px;
+            margin-bottom: 27px;
         }
 
-        .logo span {
-            color: #B99A72;
+        .brand-mark {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(145deg, var(--navy), var(--navy-dark));
+            color: var(--gold);
+            border-radius: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 13px;
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 800;
+            box-shadow: 0 9px 22px rgba(23,37,53,.18);
+        }
+
+        .brand-name {
+            color: var(--navy);
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .brand-name span {
+            color: var(--gold);
+        }
+
+        .brand-tagline {
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin-top: 5px;
+        }
+
+        .login-card {
+            background: var(--white);
+            padding: 39px 34px;
+            border: 1px solid rgba(229,222,209,.9);
+            border-radius: 23px;
+            box-shadow: 0 20px 60px rgba(36,52,71,.09);
+        }
+
+        .welcome {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: 9px;
         }
 
         .subtitle {
             text-align: center;
-            color: #78818B;
-            margin: 12px 0 28px;
+            color: var(--muted);
             font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 30px;
         }
 
-        label {
+        .form-label {
             display: block;
-            margin: 17px 0 7px;
-            font-size: 14px;
-            font-weight: 600;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            margin: 19px 0 9px;
+        }
+
+        .input-wrap {
+            position: relative;
         }
 
         input {
             width: 100%;
-            padding: 14px;
-            border: 1px solid #E5DED1;
-            border-radius: 10px;
-            font-size: 15px;
+            padding: 15px 15px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #FEFDFC;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 14px;
             outline: none;
+            transition: .2s ease;
         }
 
         input:focus {
-            border-color: #B99A72;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(185,154,114,.12);
+            background: white;
+        }
+
+        input::placeholder {
+            color: #A4A9AF;
+        }
+
+        .password-input {
+            padding-right: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: var(--gold);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 5px;
         }
 
         .forgot {
             text-align: right;
-            margin-top: 12px;
-            font-size: 13px;
-        }
-
-        button {
-            width: 100%;
-            padding: 15px;
-            margin-top: 23px;
-            background: #243447;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .links {
-            text-align: center;
-            margin-top: 22px;
-            font-size: 14px;
+            margin-top: 13px;
+            font-size: 12px;
         }
 
         a {
             color: #9B784E;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 27px;
+            background: linear-gradient(110deg, var(--navy), var(--navy-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .3px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(23,37,53,.15);
+            transition: .2s ease;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(23,37,53,.2);
+        }
+
+        .login-button:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+            transform: none;
         }
 
         #message {
             text-align: center;
-            margin-top: 15px;
-            font-size: 14px;
-            line-height: 1.5;
+            margin-top: 17px;
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 20px;
+        }
+
+        .signup-prompt {
+            text-align: center;
+            margin-top: 26px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .security-note {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 24px;
+        }
+
+        .security-note span {
+            color: var(--gold);
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 32px 23px;
+                border-radius: 19px;
+            }
+
+            .welcome {
+                font-size: 27px;
+            }
+
+            .brand-name {
+                font-size: 26px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <main class="login-box">
+    <main class="login-wrapper">
 
-        <div class="logo">VERI<span>QO</span></div>
+        <header class="brand">
+            <div class="brand-mark">V</div>
+            <div class="brand-name">VERI<span>QO</span></div>
+            <p class="brand-tagline">YOUR DIGITAL VERIFICATION HUB</p>
+        </header>
 
-        <p class="subtitle">
-            Welcome back. Sign in to your account.
-        </p>
+        <section class="login-card">
 
-        <form id="loginForm">
+            <h1 class="welcome">Welcome Back</h1>
 
-            <label for="email">Email Address</label>
-            <input
-                type="email"
-                id="email"
-                placeholder="Enter your email"
-                autocomplete="email"
-                required
-            >
+            <p class="subtitle">
+                Sign in to your VERIQO account and continue
+                where you left off.
+            </p>
 
-            <label for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-                required
-            >
+            <form id="loginForm">
 
-            <div class="forgot">
-                <a href="forgot-password.html">Forgot Password?</a>
+                <label class="form-label" for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <label class="form-label" for="password">
+                    Password
+                </label>
+
+                <div class="input-wrap">
+                    <input
+                        type="password"
+                        id="password"
+                        class="password-input"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword"
+                    >
+                        Show
+                    </button>
+                </div>
+
+                <div class="forgot">
+                    <a href="forgot-password.html">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="loginButton"
+                >
+                    Sign In to VERIQO
+                </button>
+
+                <p id="message" role="status" aria-live="polite"></p>
+
+            </form>
+
+            <div class="signup-prompt">
+                Don't have an account?
+                <a href="signup.html">Create an Account</a>
             </div>
 
-            <button type="submit" id="loginButton">
-                Login
-            </button>
+            <p class="security-note">
+                <span>✦</span> Your account security matters to us.
+            </p>
 
-            <p id="message" role="status" aria-live="polite"></p>
+        </section>
 
-        </form>
-
-        <div class="links">
-            Don't have an account?
-            <a href="signup.html">Create Account</a>
+        <div class="back-home">
+            <a href="index.html">← Back to Homepage</a>
         </div>
 
     </main>
@@ -174,6 +357,15 @@
         const loginForm = document.getElementById("loginForm");
         const message = document.getElementById("message");
         const loginButton = document.getElementById("loginButton");
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", function() {
+            const isPassword = passwordInput.type === "password";
+
+            passwordInput.type = isPassword ? "text" : "password";
+            togglePassword.textContent = isPassword ? "Hide" : "Show";
+        });
 
         loginForm.addEventListener("submit", async function(event) {
 
@@ -182,15 +374,14 @@
             const email =
                 document.getElementById("email").value.trim();
 
-            const password =
-                document.getElementById("password").value;
+            const password = passwordInput.value;
 
             if (typeof supabaseClient === "undefined") {
 
                 message.textContent =
                     "Connection error. Please try again.";
 
-                message.style.color = "red";
+                message.style.color = "#C0392B";
                 return;
             }
 
@@ -204,10 +395,8 @@
 
                 const { data, error } =
                     await supabaseClient.auth.signInWithPassword({
-
                         email: email,
                         password: password
-
                     });
 
                 if (error) {
@@ -223,7 +412,7 @@
                 message.textContent =
                     "Login successful! Opening your dashboard...";
 
-                message.style.color = "green";
+                message.style.color = "#16804A";
 
                 window.location.href = "dashboard.html";
 
@@ -232,10 +421,10 @@
                 message.textContent =
                     error.message || "Login failed. Please try again.";
 
-                message.style.color = "red";
+                message.style.color = "#C0392B";
 
                 loginButton.disabled = false;
-                loginButton.textContent = "Login";
+                loginButton.textContent = "Sign In to VERIQO";
 
             }
 
