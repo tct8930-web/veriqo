@@ -18,6 +18,8 @@
             --text: #39485A;
             --muted: #78818B;
             --border: #E5DED1;
+            --success: #26734D;
+            --danger: #B33A3A;
         }
 
         * {
@@ -95,12 +97,81 @@
         .balance {
             font-size: 34px;
             font-weight: bold;
-            margin: 12px 0 20px;
+            margin: 12px 0 12px;
+            overflow-wrap: anywhere;
         }
 
         .wallet-note {
             font-size: 12px;
             color: #E5DED1;
+            line-height: 1.6;
+        }
+
+        .fund-box {
+            margin-top: 25px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .fund-box h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .fund-box > p {
+            color: #E5DED1;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .fund-input {
+            width: 100%;
+            max-width: 360px;
+            display: block;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 12px;
+        }
+
+        .fund-input:focus {
+            border-color: var(--gold);
+        }
+
+        .fund-button {
+            width: 100%;
+            max-width: 360px;
+            padding: 14px;
+            background: var(--gold);
+            color: var(--navy-dark);
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .fund-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #paymentMessage {
+            margin-top: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        #paymentMessage.error {
+            color: #FFD0D0;
+        }
+
+        #paymentMessage.success {
+            color: #BCE8CC;
         }
 
         h2 {
@@ -194,6 +265,17 @@
             overflow-wrap: anywhere;
         }
 
+        .notice {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 25px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
         @media (min-width: 700px) {
             .service-grid {
                 grid-template-columns: repeat(4, 1fr);
@@ -219,7 +301,14 @@
         <h1 id="welcomeName">Your Dashboard</h1>
     </section>
 
+    <div class="notice">
+        VERIQO is currently being developed. Wallet payments are
+        being tested and deposits will not become spendable until
+        payment verification is completed.
+    </div>
+
     <section class="wallet">
+
         <p class="wallet-label">WALLET BALANCE</p>
 
         <div class="balance" id="walletBalance">
@@ -229,9 +318,43 @@
         <p class="wallet-note" id="walletNote">
             Your VERIQO wallet balance.
         </p>
+
+        <div class="fund-box">
+
+            <h3>Fund Your Wallet</h3>
+
+            <p>
+                Enter the amount you want to use for a test payment.
+                Amounts are in Nigerian naira.
+            </p>
+
+            <input
+                type="number"
+                id="fundAmount"
+                class="fund-input"
+                placeholder="Enter amount (₦)"
+                min="100"
+                max="1000000"
+                step="1"
+                inputmode="numeric"
+            >
+
+            <button
+                type="button"
+                class="fund-button"
+                id="fundWalletBtn"
+            >
+                Continue to Test Payment
+            </button>
+
+            <p id="paymentMessage" aria-live="polite"></p>
+
+        </div>
+
     </section>
 
     <section>
+
         <h2>Our Services</h2>
 
         <div class="service-grid">
@@ -239,42 +362,56 @@
             <div class="service">
                 <div class="service-icon">📱</div>
                 <h3>Virtual Numbers</h3>
-                <p>Explore supported virtual number services.</p>
+                <p>
+                    Explore supported virtual number services.
+                </p>
             </div>
 
             <div class="service">
                 <div class="service-icon">💬</div>
                 <h3>SMS Inbox</h3>
-                <p>View verification messages from supported services.</p>
+                <p>
+                    View verification messages from supported services.
+                </p>
             </div>
 
             <div class="service">
                 <div class="service-icon">💳</div>
                 <h3>Fund Wallet</h3>
-                <p>Wallet funding will be connected later.</p>
+                <p>
+                    Prepare your wallet for future deposits.
+                </p>
             </div>
 
             <div class="service">
                 <div class="service-icon">📋</div>
                 <h3>Transactions</h3>
-                <p>View your recent wallet activity below.</p>
+                <p>
+                    View your recent wallet activity below.
+                </p>
             </div>
 
         </div>
+
     </section>
 
     <section class="transactions">
+
         <h2>Recent Transactions</h2>
 
         <div id="transactionList">
             <p class="empty">Loading transactions...</p>
         </div>
+
     </section>
 
     <section class="account">
+
         <h2>My Account</h2>
+
         <p id="userFullName">Loading name...</p>
         <p id="userEmail">Loading email...</p>
+
     </section>
 
 </main>
@@ -287,6 +424,14 @@
 <script src="config.js"></script>
 
 <script>
+
+let currentUser = null;
+
+const nairaFormatter = new Intl.NumberFormat("en-NG", {
+    style: "currency",
+    currency: "NGN"
+});
+
 async function loadDashboard() {
 
     const message = document.getElementById("message");
@@ -305,21 +450,21 @@ async function loadDashboard() {
             return;
         }
 
-        const user = data.session.user;
+        currentUser = data.session.user;
 
         // 2. Retrieve the user's profile
         const { data: profile, error: profileError } =
             await supabaseClient
                 .from("profiles")
                 .select("full_name, email")
-                .eq("id", user.id)
+                .eq("id", currentUser.id)
                 .maybeSingle();
 
         if (profileError) throw profileError;
 
         const fullName =
             profile?.full_name ||
-            user.user_metadata?.full_name ||
+            currentUser.user_metadata?.full_name ||
             "VERIQO User";
 
         document.getElementById("welcomeName").textContent =
@@ -329,14 +474,14 @@ async function loadDashboard() {
             "Full Name: " + fullName;
 
         document.getElementById("userEmail").textContent =
-            "Email: " + (profile?.email || user.email);
+            "Email: " + (profile?.email || currentUser.email);
 
         // 3. Retrieve the user's wallet balance
         const { data: wallet, error: walletError } =
             await supabaseClient
                 .from("wallets")
                 .select("balance_kobo, currency")
-                .eq("user_id", user.id)
+                .eq("user_id", currentUser.id)
                 .maybeSingle();
 
         if (walletError) throw walletError;
@@ -347,10 +492,7 @@ async function loadDashboard() {
                 Number(wallet.balance_kobo) / 100;
 
             document.getElementById("walletBalance").textContent =
-                new Intl.NumberFormat("en-NG", {
-                    style: "currency",
-                    currency: "NGN"
-                }).format(balanceNaira);
+                nairaFormatter.format(balanceNaira);
 
             document.getElementById("walletNote").textContent =
                 "Your wallet balance is displayed in Nigerian naira.";
@@ -368,8 +510,10 @@ async function loadDashboard() {
         const { data: transactions, error: transactionError } =
             await supabaseClient
                 .from("wallet_transactions")
-                .select("type, amount_kobo, status, description, created_at")
-                .eq("user_id", user.id)
+                .select(
+                    "type, amount_kobo, status, description, created_at"
+                )
+                .eq("user_id", currentUser.id)
                 .order("created_at", { ascending: false })
                 .limit(5);
 
@@ -383,7 +527,9 @@ async function loadDashboard() {
         if (!transactions || transactions.length === 0) {
 
             const emptyMessage = document.createElement("p");
+
             emptyMessage.className = "empty";
+
             emptyMessage.textContent =
                 "You don't have any transactions yet.";
 
@@ -399,16 +545,19 @@ async function loadDashboard() {
                 const details = document.createElement("div");
 
                 const heading = document.createElement("h3");
+
                 heading.textContent =
                     transaction.description ||
                     transaction.type.charAt(0).toUpperCase() +
                     transaction.type.slice(1);
 
                 const date = document.createElement("p");
+
                 date.textContent =
                     new Date(transaction.created_at).toLocaleString();
 
                 const status = document.createElement("p");
+
                 status.textContent =
                     "Status: " + transaction.status;
 
@@ -417,6 +566,7 @@ async function loadDashboard() {
                 details.appendChild(status);
 
                 const amount = document.createElement("div");
+
                 amount.className = "transaction-amount";
 
                 const sign =
@@ -427,19 +577,40 @@ async function loadDashboard() {
 
                 amount.textContent =
                     sign +
-                    new Intl.NumberFormat("en-NG", {
-                        style: "currency",
-                        currency: "NGN"
-                    }).format(Number(transaction.amount_kobo) / 100);
+                    nairaFormatter.format(
+                        Number(transaction.amount_kobo) / 100
+                    );
 
                 item.appendChild(details);
                 item.appendChild(amount);
 
                 transactionList.appendChild(item);
+
             });
         }
 
-        // 5. Show the dashboard
+        // 5. Handle a return from Paystack.
+        // A return is NOT proof of a successful payment.
+        const params = new URLSearchParams(window.location.search);
+        const reference = params.get("reference");
+
+        if (reference) {
+
+            showPaymentMessage(
+                "You have returned from checkout. Your payment " +
+                "must still be verified securely before any wallet " +
+                "credit can be made.",
+                "success"
+            );
+
+            window.history.replaceState(
+                {},
+                document.title,
+                window.location.pathname
+            );
+        }
+
+        // 6. Show the dashboard
         message.style.display = "none";
         dashboard.style.display = "block";
 
@@ -453,7 +624,128 @@ async function loadDashboard() {
     }
 }
 
-// Log out
+// Display payment messages
+function showPaymentMessage(message, type) {
+
+    const element = document.getElementById("paymentMessage");
+
+    element.textContent = message;
+
+    element.className = type || "";
+}
+
+// 7. Fund wallet using the Supabase Edge Function
+document.getElementById("fundWalletBtn").addEventListener(
+    "click",
+    async function() {
+
+        const button = this;
+
+        const amountInput =
+            document.getElementById("fundAmount");
+
+        const amount = Number(amountInput.value);
+
+        if (!currentUser) {
+
+            showPaymentMessage(
+                "Please log in before funding your wallet.",
+                "error"
+            );
+
+            return;
+        }
+
+        if (
+            !Number.isSafeInteger(amount) ||
+            amount < 100 ||
+            amount > 1000000
+        ) {
+
+            showPaymentMessage(
+                "Enter an amount between ₦100 and ₦1,000,000.",
+                "error"
+            );
+
+            return;
+        }
+
+        button.disabled = true;
+
+        button.textContent = "Preparing payment...";
+
+        showPaymentMessage(
+            "Connecting securely to Paystack...",
+            ""
+        );
+
+        try {
+
+            const { data, error } =
+                await supabaseClient.functions.invoke(
+                    "veriqo-payments",
+                    {
+                        body: {
+                            amount: amount
+                        }
+                    }
+                );
+
+            if (error) {
+
+                let details = error.message;
+
+                try {
+
+                    const response = error.context;
+
+                    if (response && typeof response.json === "function") {
+                        const body = await response.json();
+
+                        if (body.error) {
+                            details = body.error;
+                        }
+                    }
+
+                } catch (ignored) {
+                    // Keep the original error message.
+                }
+
+                throw new Error(details);
+            }
+
+            if (!data || !data.authorization_url) {
+                throw new Error(
+                    "Paystack did not return a checkout link."
+                );
+            }
+
+            showPaymentMessage(
+                "Payment checkout is ready. Opening Paystack...",
+                "success"
+            );
+
+            window.location.href = data.authorization_url;
+
+        } catch (error) {
+
+            console.error("Payment initialization error:", error);
+
+            showPaymentMessage(
+                error.message ||
+                "Unable to start payment. Please try again.",
+                "error"
+            );
+
+            button.disabled = false;
+
+            button.textContent = "Continue to Test Payment";
+        }
+
+    }
+);
+
+// 8. Log out
 document.getElementById("logoutBtn").addEventListener(
     "click",
     async function() {
@@ -462,7 +754,9 @@ document.getElementById("logoutBtn").addEventListener(
             await supabaseClient.auth.signOut();
 
         if (error) {
+
             alert("Unable to log out. Please try again.");
+
             return;
         }
 
@@ -472,6 +766,7 @@ document.getElementById("logoutBtn").addEventListener(
 
 // Start dashboard
 loadDashboard();
+
 </script>
 
 </body>
