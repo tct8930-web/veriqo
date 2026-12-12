@@ -137,7 +137,8 @@
             line-height: 1.6;
         }
 
-        .account {
+        .account,
+        .transactions {
             margin-top: 30px;
             background: white;
             padding: 20px;
@@ -150,6 +151,41 @@
             color: var(--muted);
             margin-top: 8px;
             overflow-wrap: anywhere;
+        }
+
+        .transaction {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .transaction:last-child {
+            border-bottom: none;
+        }
+
+        .transaction h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .transaction p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .transaction-amount {
+            font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .empty {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
         }
 
         #message {
@@ -186,10 +222,12 @@
     <section class="wallet">
         <p class="wallet-label">WALLET BALANCE</p>
 
-        <div class="balance">₦0.00</div>
+        <div class="balance" id="walletBalance">
+            ₦0.00
+        </div>
 
-        <p class="wallet-note">
-            Your wallet will be activated after setup.
+        <p class="wallet-note" id="walletNote">
+            Your VERIQO wallet balance.
         </p>
     </section>
 
@@ -219,9 +257,17 @@
             <div class="service">
                 <div class="service-icon">📋</div>
                 <h3>Transactions</h3>
-                <p>View your transaction history when available.</p>
+                <p>View your recent wallet activity below.</p>
             </div>
 
+        </div>
+    </section>
+
+    <section class="transactions">
+        <h2>Recent Transactions</h2>
+
+        <div id="transactionList">
+            <p class="empty">Loading transactions...</p>
         </div>
     </section>
 
@@ -248,7 +294,7 @@ async function loadDashboard() {
 
     try {
 
-        // Check the logged-in user
+        // 1. Check the logged-in user
         const { data, error } =
             await supabaseClient.auth.getSession();
 
@@ -261,7 +307,7 @@ async function loadDashboard() {
 
         const user = data.session.user;
 
-        // Retrieve the user's profile
+        // 2. Retrieve the user's profile
         const { data: profile, error: profileError } =
             await supabaseClient
                 .from("profiles")
@@ -269,17 +315,13 @@ async function loadDashboard() {
                 .eq("id", user.id)
                 .maybeSingle();
 
-        if (profileError) {
-            throw profileError;
-        }
+        if (profileError) throw profileError;
 
-        // Get the user's full name
         const fullName =
             profile?.full_name ||
             user.user_metadata?.full_name ||
             "VERIQO User";
 
-        // Display account information
         document.getElementById("welcomeName").textContent =
             "Welcome, " + fullName + "!";
 
@@ -287,9 +329,117 @@ async function loadDashboard() {
             "Full Name: " + fullName;
 
         document.getElementById("userEmail").textContent =
-            "Email: " + user.email;
+            "Email: " + (profile?.email || user.email);
 
-        // Show dashboard
+        // 3. Retrieve the user's wallet balance
+        const { data: wallet, error: walletError } =
+            await supabaseClient
+                .from("wallets")
+                .select("balance_kobo, currency")
+                .eq("user_id", user.id)
+                .maybeSingle();
+
+        if (walletError) throw walletError;
+
+        if (wallet) {
+
+            const balanceNaira =
+                Number(wallet.balance_kobo) / 100;
+
+            document.getElementById("walletBalance").textContent =
+                new Intl.NumberFormat("en-NG", {
+                    style: "currency",
+                    currency: "NGN"
+                }).format(balanceNaira);
+
+            document.getElementById("walletNote").textContent =
+                "Your wallet balance is displayed in Nigerian naira.";
+
+        } else {
+
+            document.getElementById("walletBalance").textContent =
+                "Unavailable";
+
+            document.getElementById("walletNote").textContent =
+                "Your wallet record could not be found.";
+        }
+
+        // 4. Retrieve the five latest transactions
+        const { data: transactions, error: transactionError } =
+            await supabaseClient
+                .from("wallet_transactions")
+                .select("type, amount_kobo, status, description, created_at")
+                .eq("user_id", user.id)
+                .order("created_at", { ascending: false })
+                .limit(5);
+
+        if (transactionError) throw transactionError;
+
+        const transactionList =
+            document.getElementById("transactionList");
+
+        transactionList.innerHTML = "";
+
+        if (!transactions || transactions.length === 0) {
+
+            const emptyMessage = document.createElement("p");
+            emptyMessage.className = "empty";
+            emptyMessage.textContent =
+                "You don't have any transactions yet.";
+
+            transactionList.appendChild(emptyMessage);
+
+        } else {
+
+            transactions.forEach(function(transaction) {
+
+                const item = document.createElement("div");
+                item.className = "transaction";
+
+                const details = document.createElement("div");
+
+                const heading = document.createElement("h3");
+                heading.textContent =
+                    transaction.description ||
+                    transaction.type.charAt(0).toUpperCase() +
+                    transaction.type.slice(1);
+
+                const date = document.createElement("p");
+                date.textContent =
+                    new Date(transaction.created_at).toLocaleString();
+
+                const status = document.createElement("p");
+                status.textContent =
+                    "Status: " + transaction.status;
+
+                details.appendChild(heading);
+                details.appendChild(date);
+                details.appendChild(status);
+
+                const amount = document.createElement("div");
+                amount.className = "transaction-amount";
+
+                const sign =
+                    transaction.type === "deposit" ||
+                    transaction.type === "refund"
+                        ? "+"
+                        : "-";
+
+                amount.textContent =
+                    sign +
+                    new Intl.NumberFormat("en-NG", {
+                        style: "currency",
+                        currency: "NGN"
+                    }).format(Number(transaction.amount_kobo) / 100);
+
+                item.appendChild(details);
+                item.appendChild(amount);
+
+                transactionList.appendChild(item);
+            });
+        }
+
+        // 5. Show the dashboard
         message.style.display = "none";
         dashboard.style.display = "block";
 
@@ -306,7 +456,7 @@ async function loadDashboard() {
 // Log out
 document.getElementById("logoutBtn").addEventListener(
     "click",
-    async function () {
+    async function() {
 
         const { error } =
             await supabaseClient.auth.signOut();
