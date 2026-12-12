@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F5F1E8">
+
+<title>SMS Inbox | VERIQO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --cotton: #F5F1E8;
+    --navy: #243447;
+    --navy-dark: #172535;
+    --gold: #B99A72;
+    --text: #39485A;
+    --muted: #78818B;
+    --border: #E5DED1;
+    --white: #FFFFFF;
+}
+
+body {
+    background: var(--cotton);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 17px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--navy);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.back-link {
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 42px auto;
+}
+
+.hero {
+    background: var(--navy-dark);
+    color: white;
+    padding: 38px 32px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 5vw, 42px);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #D5DCE3;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.notice {
+    background: #FFF9ED;
+    border: 1px solid #E9D9B9;
+    color: #705B3E;
+    border-radius: 12px;
+    padding: 15px 17px;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.summary-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 13px;
+}
+
+.summary-card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.summary-card h2 {
+    color: var(--navy);
+    font-size: 24px;
+    margin-top: 8px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--navy);
+    margin-bottom: 7px;
+}
+
+.description {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.inbox {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 18px;
+    align-items: stretch;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+}
+
+.panel h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: #FCFBF8;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--gold);
+}
+
+.empty {
+    text-align: center;
+    padding: 42px 15px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.empty-icon {
+    font-size: 35px;
+    margin-bottom: 13px;
+}
+
+.empty strong {
+    display: block;
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.message-area {
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.message-area .empty {
+    max-width: 350px;
+}
+
+.refresh-button {
+    width: 100%;
+    padding: 13px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.refresh-button:hover {
+    background: var(--navy-dark);
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 30px 15px;
+}
+
+@media (max-width: 750px) {
+    .container {
+        margin: 25px auto;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .inbox {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 30px 22px;
+    }
+
+    header {
+        padding: 16px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">VERI<span>QO</span></a>
+    <a href="dashboard.html" class="back-link">← Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="eyebrow">VERIQO MESSAGES</div>
+        <h1>SMS Inbox</h1>
+        <p>
+            View verification messages received through your
+            supported virtual numbers in one convenient inbox.
+        </p>
+    </section>
+
+    <div class="notice">
+        <strong>Development notice:</strong>
+        Live SMS delivery is not connected yet. Your inbox will
+        display messages after the number supplier and secure
+        message delivery system have been integrated.
+    </div>
+
+    <section class="summary">
+
+        <div class="summary-card">
+            <span>Total messages</span>
+            <h2>0</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>Unread messages</span>
+            <h2>0</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>Active numbers</span>
+            <h2>0</h2>
+        </div>
+
+    </section>
+
+    <section>
+        <h2 class="section-title">Your messages</h2>
+        <p class="description">
+            Select a number and search your received messages.
+        </p>
+
+        <div class="inbox">
+
+            <div class="panel">
+                <h3>Inbox filters</h3>
+
+                <div class="field">
+                    <label for="number">Select number</label>
+                    <select id="number">
+                        <option value="">All numbers</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="search">Search messages</label>
+                    <input
+                        type="search"
+                        id="search"
+                        placeholder="Search message or service..."
+                    >
+                </div>
+
+                <button class="refresh-button" id="refresh">
+                    Refresh inbox
+                </button>
+
+            </div>
+
+            <div class="panel message-area" id="messageArea">
+                <div class="empty">
+                    <div class="empty-icon">📩</div>
+                    <strong>Your inbox is empty</strong>
+                    You haven't received any verification messages yet.
+                    Messages will appear here when a supported number
+                    is purchased and receives an SMS.
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 VERIQO. All rights reserved.
+</footer>
+
+<script>
+document.getElementById("refresh").addEventListener("click", function() {
+    const button = this;
+
+    button.textContent = "Inbox not connected yet";
+    button.disabled = true;
+
+    setTimeout(() => {
+        button.textContent = "Refresh inbox";
+        button.disabled = false;
+    }, 1800);
+});
+</script>
+
+</body>
+</html>
