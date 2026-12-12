@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F5F1E8">
+
+<title>Virtual Numbers | VERIQO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --cotton: #F5F1E8;
+    --navy: #243447;
+    --navy-dark: #172535;
+    --gold: #B99A72;
+    --text: #39485A;
+    --muted: #78818B;
+    --border: #E5DED1;
+    --white: #FFFFFF;
+}
+
+body {
+    background: var(--cotton);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 17px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--navy);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.back-link {
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 42px auto;
+}
+
+.hero {
+    background: var(--navy-dark);
+    color: white;
+    padding: 40px 35px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(185,154,114,.3);
+    border-radius: 50%;
+    right: -55px;
+    top: -75px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 5vw, 43px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #D5DCE3;
+    max-width: 560px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.notice {
+    background: #FFF9ED;
+    border: 1px solid #E9D9B9;
+    color: #705B3E;
+    border-radius: 12px;
+    padding: 15px 17px;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: var(--navy);
+    margin-bottom: 7px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.filters {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 9px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #FCFBF8;
+    color: var(--navy);
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--gold);
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.service-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.service-icon {
+    width: 43px;
+    height: 43px;
+    background: var(--cotton);
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    color: var(--navy);
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.service-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 18px;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.price {
+    font-size: 12px;
+    color: var(--navy);
+    font-weight: 800;
+}
+
+.status {
+    color: #8A6D42;
+    background: #FFF5E4;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.empty {
+    display: none;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    grid-column: 1 / -1;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 30px 15px;
+}
+
+@media (max-width: 650px) {
+    .container {
+        margin: 25px auto;
+    }
+
+    .hero {
+        padding: 30px 22px;
+    }
+
+    .filters,
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 16px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">VERI<span>QO</span></a>
+    <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="eyebrow">VERIQO MARKETPLACE</div>
+        <h1>Virtual Numbers</h1>
+        <p>
+            Explore virtual number services for supported countries
+            and applications, all in one convenient place.
+        </p>
+    </section>
+
+    <div class="notice">
+        <strong>Marketplace preview:</strong>
+        Virtual number suppliers are not connected yet.
+        Prices, availability and purchases are not live.
+        No payment will be taken from this page.
+    </div>
+
+    <section>
+        <h2 class="section-title">Find a service</h2>
+        <p class="section-description">
+            Choose a country and service to explore the marketplace.
+        </p>
+
+        <div class="filters">
+
+            <div class="field">
+                <label for="country">Select country</label>
+                <select id="country">
+                    <option value="all">All countries</option>
+                    <option value="Nigeria">Nigeria</option>
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Germany">Germany</option>
+                    <option value="France">France</option>
+                    <option value="India">India</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="service">Select service</label>
+                <select id="service">
+                    <option value="all">All services</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Telegram">Telegram</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="Other">Other services</option>
+                </select>
+            </div>
+
+            <div class="field" style="grid-column: 1 / -1;">
+                <label for="search">Search marketplace</label>
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="Search a country or service..."
+                >
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Available categories</h2>
+        <p class="section-description">
+            Browse the service categories currently planned for VERIQO.
+        </p>
+
+        <div class="services" id="services">
+
+            <article class="service-card"
+                data-country="United States"
+                data-service="WhatsApp">
+                <div class="service-icon">💬</div>
+                <h3>WhatsApp</h3>
+                <p>Virtual number category for supported WhatsApp verification.</p>
+                <div class="service-footer">
+                    <span class="price">Price pending</span>
+                    <span class="status">Coming soon</span>
+                </div>
+            </article>
+
+            <article class="service-card"
+                data-country="United States"
+                data-service="Telegram">
+                <div class="service-icon">✈️</div>
+                <h3>Telegram</h3>
+                <p>Explore number availability for supported Telegram services.</p>
+                <div class="service-footer">
+                    <span class="price">Price pending</span>
+                    <span class="status">Coming soon</span>
+                </div>
+            </article>
+
+            <article class="service-card"
+                data-country="United Kingdom"
+                data-service="Facebook">
+                <div class="service-icon">🌐</div>
+                <h3>Facebook</h3>
+                <p>Number category subject to supplier support and platform rules.</p>
+                <div class="service-footer">
+                    <span class="price">Price pending</span>
+                    <span class="status">Coming soon</span>
+                </div>
+            </article>
+
+            <article class="service-card"
+                data-country="Canada"
+                data-service="TikTok">
+                <div class="service-icon">🎵</div>
+                <h3>TikTok</h3>
+                <p>Explore supported number options where permitted.</p>
+                <div class="service-footer">
+                    <span class="price">Price pending</span>
+                    <span class="status">Coming soon</span>
+                </div>
+            </article>
+
+            <div class="empty" id="empty">
+                No matching categories found.
+                Try changing your country or service selection.
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 VERIQO. All rights reserved.
+</footer>
+
+<script>
+const country = document.getElementById("country");
+const service = document.getElementById("service");
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".service-card");
+const empty = document.getElementById("empty");
+
+function filterServices() {
+    const selectedCountry = country.value.toLowerCase();
+    const selectedService = service.value.toLowerCase();
+    const query = search.value.toLowerCase().trim();
+
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const cardCountry = card.dataset.country.toLowerCase();
+        const cardService = card.dataset.service.toLowerCase();
+        const cardText = card.innerText.toLowerCase();
+
+        const matchesCountry =
+            selectedCountry === "all" ||
+            cardCountry === selectedCountry;
+
+        const matchesService =
+            selectedService === "all" ||
+            cardService === selectedService;
+
+        const matchesSearch =
+            cardText.includes(query) ||
+            cardCountry.includes(query) ||
+            cardService.includes(query);
+
+        const visible =
+            matchesCountry && matchesService && matchesSearch;
+
+        card.style.display = visible ? "block" : "none";
+
+        if (visible) visibleCount++;
+    });
+
+    empty.style.display = visibleCount === 0 ? "block" : "none";
+}
+
+country.addEventListener("change", filterServices);
+service.addEventListener("change", filterServices);
+search.addEventListener("input", filterServices);
+</script>
+
+</body>
+</html>
