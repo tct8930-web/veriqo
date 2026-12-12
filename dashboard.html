@@ -338,6 +338,9 @@
         }
 
         .service {
+            display: block;
+            text-decoration: none;
+            color: inherit;
             background: white;
             padding: 23px 20px;
             border: 1px solid var(--border);
@@ -614,7 +617,7 @@
                 Your VERIQO wallet balance.
             </p>
 
-            <div class="fund-box">
+            <div class="fund-box" id="fund-wallet">
 
                 <h2>Fund Your Wallet</h2>
 
@@ -663,41 +666,39 @@
 
         <div class="service-grid">
 
-            <div class="service">
+            <a href="virtual-numbers.html" class="service">
                 <div class="service-icon">📱</div>
                 <h3>Virtual Numbers</h3>
                 <p>
                     Explore available virtual number services
                     when supported suppliers are connected.
                 </p>
-            </div>
+            </a>
 
-            <div class="service">
+            <a href="sms-inbox.html" class="service">
                 <div class="service-icon">💬</div>
                 <h3>SMS Inbox</h3>
                 <p>
                     View verification messages for supported
                     services when available.
                 </p>
-            </div>
+            </a>
 
-            <div class="service">
+            <a href="#fund-wallet" class="service">
                 <div class="service-icon">💳</div>
                 <h3>Wallet Funding</h3>
                 <p>
-                    Prepare your wallet for future verified
-                    deposits.
+                    Go to your wallet funding section.
                 </p>
-            </div>
+            </a>
 
-            <div class="service">
+            <a href="transactions.html" class="service">
                 <div class="service-icon">📋</div>
                 <h3>Transactions</h3>
                 <p>
-                    Keep track of your recent wallet activity
-                    and transaction records.
+                    View your wallet activity and transaction records.
                 </p>
-            </div>
+            </a>
 
         </div>
 
