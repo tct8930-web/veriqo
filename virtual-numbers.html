@@ -13,12 +13,6 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
 :root {
     --cotton: #F5F1E8;
     --navy: #243447;
@@ -30,6 +24,12 @@
     --white: #FFFFFF;
 }
 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
     background: var(--cotton);
     color: var(--text);
@@ -38,7 +38,7 @@ body {
 }
 
 header {
-    background: var(--white);
+    background: white;
     border-bottom: 1px solid var(--border);
     padding: 17px 6%;
     display: flex;
@@ -68,16 +68,16 @@ header {
 
 .container {
     width: 90%;
-    max-width: 1100px;
-    margin: 42px auto;
+    max-width: 1150px;
+    margin: 38px auto;
 }
 
 .hero {
-    background: var(--navy-dark);
+    background: linear-gradient(125deg, #243447, #172535);
     color: white;
-    padding: 40px 35px;
-    border-radius: 18px;
-    margin-bottom: 30px;
+    padding: 42px 35px;
+    border-radius: 20px;
+    margin-bottom: 25px;
     position: relative;
     overflow: hidden;
 }
@@ -85,12 +85,12 @@ header {
 .hero::after {
     content: "";
     position: absolute;
-    width: 220px;
-    height: 220px;
+    width: 230px;
+    height: 230px;
     border: 1px solid rgba(185,154,114,.3);
     border-radius: 50%;
-    right: -55px;
-    top: -75px;
+    right: -65px;
+    top: -80px;
 }
 
 .eyebrow {
@@ -103,13 +103,13 @@ header {
 
 .hero h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(29px, 5vw, 43px);
+    font-size: clamp(30px, 5vw, 44px);
     margin-bottom: 12px;
 }
 
 .hero p {
     color: #D5DCE3;
-    max-width: 560px;
+    max-width: 570px;
     font-size: 14px;
     line-height: 1.8;
 }
@@ -119,10 +119,19 @@ header {
     border: 1px solid #E9D9B9;
     color: #705B3E;
     border-radius: 12px;
-    padding: 15px 17px;
+    padding: 16px 18px;
     font-size: 12px;
-    line-height: 1.7;
-    margin-bottom: 25px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.catalogue-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
 }
 
 .section-title {
@@ -136,18 +145,27 @@ header {
     color: var(--muted);
     font-size: 13px;
     line-height: 1.7;
-    margin-bottom: 22px;
+}
+
+.count {
+    background: var(--navy);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
 }
 
 .filters {
     background: white;
     border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 22px;
+    border-radius: 16px;
+    padding: 21px;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-bottom: 25px;
+    gap: 17px;
+    margin-bottom: 24px;
 }
 
 .field label {
@@ -163,7 +181,7 @@ header {
     width: 100%;
     padding: 14px;
     border: 1px solid var(--border);
-    border-radius: 9px;
+    border-radius: 10px;
     background: #FCFBF8;
     color: var(--navy);
     outline: none;
@@ -174,67 +192,150 @@ header {
 .field input:focus,
 .field select:focus {
     border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(185,154,114,.12);
+}
+
+.search-field {
+    grid-column: 1 / -1;
+}
+
+.popular {
+    margin-bottom: 27px;
+}
+
+.popular-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.popular-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.popular-chip {
+    background: white;
+    color: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.popular-chip:hover {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+}
+
+.results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.results-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+}
+
+.results-heading span {
+    color: var(--muted);
+    font-size: 11px;
 }
 
 .services {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
 }
 
 .service-card {
     background: white;
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 22px;
+    padding: 18px;
+    transition: .2s;
+    min-width: 0;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(36,52,71,.06);
+    border-color: #D5C4A9;
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 13px;
 }
 
 .service-icon {
     width: 43px;
     height: 43px;
+    flex-shrink: 0;
     background: var(--cotton);
     border-radius: 11px;
     display: grid;
     place-items: center;
     font-size: 20px;
-    margin-bottom: 15px;
 }
 
 .service-card h3 {
     color: var(--navy);
-    font-size: 16px;
-    margin-bottom: 7px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.category-label {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
 }
 
 .service-card p {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.7;
+    min-height: 37px;
 }
 
 .service-footer {
     border-top: 1px solid var(--border);
-    margin-top: 18px;
-    padding-top: 15px;
+    margin-top: 14px;
+    padding-top: 13px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .price {
-    font-size: 12px;
-    color: var(--navy);
-    font-weight: 800;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
 }
 
 .status {
     color: #8A6D42;
     background: #FFF5E4;
     border-radius: 20px;
-    padding: 6px 10px;
-    font-size: 10px;
+    padding: 6px 9px;
+    font-size: 9px;
     font-weight: 800;
+    white-space: nowrap;
 }
 
 .empty {
@@ -243,11 +344,31 @@ header {
     border: 1px solid var(--border);
     border-radius: 13px;
     text-align: center;
-    padding: 35px 20px;
+    padding: 40px 20px;
     color: var(--muted);
     font-size: 13px;
-    line-height: 1.7;
+    line-height: 1.8;
     grid-column: 1 / -1;
+}
+
+.info-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 28px;
+}
+
+.info-panel h3 {
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.info-panel p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
 }
 
 footer {
@@ -257,13 +378,20 @@ footer {
     padding: 30px 15px;
 }
 
-@media (max-width: 650px) {
+@media (max-width: 800px) {
+    .services {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
     .container {
+        width: 92%;
         margin: 25px auto;
     }
 
     .hero {
-        padding: 30px 22px;
+        padding: 31px 22px;
     }
 
     .filters,
@@ -271,8 +399,20 @@ footer {
         grid-template-columns: 1fr;
     }
 
+    .search-field {
+        grid-column: auto;
+    }
+
     header {
         padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .service-card {
+        padding: 17px;
     }
 }
 </style>
@@ -289,30 +429,41 @@ footer {
 
     <section class="hero">
         <div class="eyebrow">VERIQO MARKETPLACE</div>
-        <h1>Virtual Numbers</h1>
+        <h1>Explore 150 Services</h1>
         <p>
-            Explore virtual number services for supported countries
-            and applications, all in one convenient place.
+            Discover the digital services planned for VERIQO.
+            Search the catalogue and explore services in one place.
         </p>
     </section>
 
     <div class="notice">
         <strong>Marketplace preview:</strong>
-        Virtual number suppliers are not connected yet.
-        Prices, availability and purchases are not live.
-        No payment will be taken from this page.
+        This is a catalogue of planned services, not live supplier
+        inventory. Virtual-number suppliers are not connected yet.
+        Prices, number availability and purchases are not live.
+        A service will only become purchasable after supplier,
+        platform-policy and availability checks are completed.
     </div>
 
     <section>
-        <h2 class="section-title">Find a service</h2>
-        <p class="section-description">
-            Choose a country and service to explore the marketplace.
-        </p>
+
+        <div class="catalogue-top">
+            <div>
+                <h2 class="section-title">All Services</h2>
+                <p class="section-description">
+                    Search and explore the VERIQO service catalogue.
+                </p>
+            </div>
+
+            <div class="count" id="serviceCount">
+                150 services
+            </div>
+        </div>
 
         <div class="filters">
 
             <div class="field">
-                <label for="country">Select country</label>
+                <label for="country">Preferred country</label>
                 <select id="country">
                     <option value="all">All countries</option>
                     <option value="Nigeria">Nigeria</option>
@@ -322,95 +473,90 @@ footer {
                     <option value="Germany">Germany</option>
                     <option value="France">France</option>
                     <option value="India">India</option>
+                    <option value="Australia">Australia</option>
+                    <option value="South Africa">South Africa</option>
+                    <option value="Brazil">Brazil</option>
                 </select>
             </div>
 
             <div class="field">
-                <label for="service">Select service</label>
-                <select id="service">
-                    <option value="all">All services</option>
-                    <option value="WhatsApp">WhatsApp</option>
-                    <option value="Telegram">Telegram</option>
-                    <option value="Facebook">Facebook</option>
-                    <option value="TikTok">TikTok</option>
-                    <option value="Other">Other services</option>
+                <label for="category">Service category</label>
+                <select id="category">
+                    <option value="all">All categories</option>
+                    <option value="Social Media">Social Media</option>
+                    <option value="Messaging">Messaging</option>
+                    <option value="Gaming">Gaming</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Email & Accounts">Email & Accounts</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Education">Education</option>
+                    <option value="Productivity">Productivity</option>
+                    <option value="Delivery">Delivery</option>
+                    <option value="Dating">Dating</option>
+                    <option value="Communities">Communities</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Other Services">Other Services</option>
                 </select>
             </div>
 
-            <div class="field" style="grid-column: 1 / -1;">
-                <label for="search">Search marketplace</label>
+            <div class="field search-field">
+                <label for="search">Search services</label>
                 <input
                     type="search"
                     id="search"
-                    placeholder="Search a country or service..."
+                    placeholder="Search Discord, WhatsApp, TikTok..."
+                    autocomplete="off"
                 >
             </div>
 
         </div>
+
+    </section>
+
+    <section class="popular">
+
+        <div class="popular-title">Popular searches</div>
+
+        <div class="popular-list">
+            <button class="popular-chip" data-search="Discord">Discord</button>
+            <button class="popular-chip" data-search="WhatsApp">WhatsApp</button>
+            <button class="popular-chip" data-search="Telegram">Telegram</button>
+            <button class="popular-chip" data-search="Instagram">Instagram</button>
+            <button class="popular-chip" data-search="TikTok">TikTok</button>
+            <button class="popular-chip" data-search="Snapchat">Snapchat</button>
+        </div>
+
     </section>
 
     <section>
-        <h2 class="section-title">Available categories</h2>
-        <p class="section-description">
-            Browse the service categories currently planned for VERIQO.
-        </p>
+
+        <div class="results-heading">
+            <h2>Browse Services</h2>
+            <span id="resultsText">Showing 150 services</span>
+        </div>
 
         <div class="services" id="services">
 
-            <article class="service-card"
-                data-country="United States"
-                data-service="WhatsApp">
-                <div class="service-icon">💬</div>
-                <h3>WhatsApp</h3>
-                <p>Virtual number category for supported WhatsApp verification.</p>
-                <div class="service-footer">
-                    <span class="price">Price pending</span>
-                    <span class="status">Coming soon</span>
-                </div>
-            </article>
-
-            <article class="service-card"
-                data-country="United States"
-                data-service="Telegram">
-                <div class="service-icon">✈️</div>
-                <h3>Telegram</h3>
-                <p>Explore number availability for supported Telegram services.</p>
-                <div class="service-footer">
-                    <span class="price">Price pending</span>
-                    <span class="status">Coming soon</span>
-                </div>
-            </article>
-
-            <article class="service-card"
-                data-country="United Kingdom"
-                data-service="Facebook">
-                <div class="service-icon">🌐</div>
-                <h3>Facebook</h3>
-                <p>Number category subject to supplier support and platform rules.</p>
-                <div class="service-footer">
-                    <span class="price">Price pending</span>
-                    <span class="status">Coming soon</span>
-                </div>
-            </article>
-
-            <article class="service-card"
-                data-country="Canada"
-                data-service="TikTok">
-                <div class="service-icon">🎵</div>
-                <h3>TikTok</h3>
-                <p>Explore supported number options where permitted.</p>
-                <div class="service-footer">
-                    <span class="price">Price pending</span>
-                    <span class="status">Coming soon</span>
-                </div>
-            </article>
-
             <div class="empty" id="empty">
-                No matching categories found.
-                Try changing your country or service selection.
+                No matching services found.
+                Try another search or category.
             </div>
 
         </div>
+
+    </section>
+
+    <section class="info-panel">
+        <h3>About the VERIQO catalogue</h3>
+        <p>
+            Services displayed here are catalogue entries only.
+            Their appearance does not mean that a number is available
+            or that a particular platform accepts third-party numbers.
+            Actual countries, prices, stock and purchasing options will
+            depend on approved suppliers and applicable platform rules.
+        </p>
     </section>
 
 </main>
@@ -420,51 +566,384 @@ footer {
 </footer>
 
 <script>
-const country = document.getElementById("country");
-const service = document.getElementById("service");
-const search = document.getElementById("search");
-const cards = document.querySelectorAll(".service-card");
-const empty = document.getElementById("empty");
 
-function filterServices() {
-    const selectedCountry = country.value.toLowerCase();
-    const selectedService = service.value.toLowerCase();
-    const query = search.value.toLowerCase().trim();
+const catalogue = {
 
-    let visibleCount = 0;
+    "Social Media": [
+        "Facebook",
+        "Instagram",
+        "TikTok",
+        "Snapchat",
+        "X",
+        "Pinterest",
+        "LinkedIn",
+        "Threads",
+        "Tumblr",
+        "Reddit"
+    ],
 
-    cards.forEach(card => {
-        const cardCountry = card.dataset.country.toLowerCase();
-        const cardService = card.dataset.service.toLowerCase();
-        const cardText = card.innerText.toLowerCase();
+    "Messaging": [
+        "WhatsApp",
+        "Telegram",
+        "Discord",
+        "Signal",
+        "Viber",
+        "LINE",
+        "WeChat",
+        "KakaoTalk",
+        "Messenger",
+        "Zalo"
+    ],
 
-        const matchesCountry =
-            selectedCountry === "all" ||
-            cardCountry === selectedCountry;
+    "Gaming": [
+        "Steam",
+        "Roblox",
+        "Epic Games",
+        "PlayStation Network",
+        "Xbox",
+        "Twitch",
+        "Riot Games",
+        "Minecraft",
+        "Battle.net",
+        "EA Account"
+    ],
 
-        const matchesService =
-            selectedService === "all" ||
-            cardService === selectedService;
+    "Entertainment": [
+        "Netflix",
+        "Spotify",
+        "YouTube",
+        "Tidal",
+        "Deezer",
+        "SoundCloud",
+        "Disney+",
+        "Hulu",
+        "Twitch Prime",
+        "Crunchyroll"
+    ],
 
-        const matchesSearch =
-            cardText.includes(query) ||
-            cardCountry.includes(query) ||
-            cardService.includes(query);
+    "Shopping": [
+        "Amazon",
+        "eBay",
+        "AliExpress",
+        "Alibaba",
+        "Etsy",
+        "Temu",
+        "Shein",
+        "Walmart",
+        "Mercari",
+        "Rakuten"
+    ],
 
-        const visible =
-            matchesCountry && matchesService && matchesSearch;
+    "Finance": [
+        "PayPal",
+        "Wise",
+        "Payoneer",
+        "Skrill",
+        "Neteller",
+        "Revolut",
+        "Cash App",
+        "Venmo",
+        "Monzo",
+        "Chime"
+    ],
 
-        card.style.display = visible ? "block" : "none";
+    "Email & Accounts": [
+        "Gmail",
+        "Outlook",
+        "Yahoo Mail",
+        "Proton Mail",
+        "iCloud",
+        "Zoho Mail",
+        "AOL Mail",
+        "GMX",
+        "Yandex",
+        "Fastmail"
+    ],
 
-        if (visible) visibleCount++;
+    "Travel": [
+        "Airbnb",
+        "Booking.com",
+        "Uber",
+        "Lyft",
+        "Bolt",
+        "Grab",
+        "Expedia",
+        "Trip.com",
+        "Skyscanner",
+        "Agoda"
+    ],
+
+    "Education": [
+        "Coursera",
+        "Udemy",
+        "Duolingo",
+        "Khan Academy",
+        "edX",
+        "Quizlet",
+        "Chegg",
+        "Skillshare",
+        "Preply",
+        "Busuu"
+    ],
+
+    "Productivity": [
+        "Notion",
+        "Slack",
+        "Zoom",
+        "Trello",
+        "Asana",
+        "Dropbox",
+        "Evernote",
+        "Canva",
+        "Figma",
+        "Microsoft Teams"
+    ],
+
+    "Delivery": [
+        "DoorDash",
+        "Deliveroo",
+        "Glovo",
+        "Foodpanda",
+        "Just Eat",
+        "Instacart",
+        "Wolt",
+        "Gopuff",
+        "Postmates",
+        "Uber Eats"
+    ],
+
+    "Dating": [
+        "Tinder",
+        "Bumble",
+        "Hinge",
+        "Badoo",
+        "OkCupid",
+        "Match",
+        "Grindr",
+        "HER",
+        "Plenty of Fish",
+        "Coffee Meets Bagel"
+    ],
+
+    "Communities": [
+        "Quora",
+        "Medium",
+        "DeviantArt",
+        "Behance",
+        "Dribbble",
+        "Product Hunt",
+        "Meetup",
+        "Patreon",
+        "Substack",
+        "Mastodon"
+    ],
+
+    "Technology": [
+        "GitHub",
+        "GitLab",
+        "Bitbucket",
+        "Stack Overflow",
+        "Vercel",
+        "Netlify",
+        "Heroku",
+        "DigitalOcean",
+        "Cloudflare",
+        "Docker Hub"
+    ],
+
+    "Other Services": [
+        "OpenAI",
+        "Perplexity",
+        "Grammarly",
+        "Duolingo English Test",
+        "Shutterstock",
+        "Adobe",
+        "1Password",
+        "LastPass",
+        "NordVPN",
+        "ExpressVPN"
+    ]
+
+};
+
+const categoryIcons = {
+    "Social Media": "🌐",
+    "Messaging": "💬",
+    "Gaming": "🎮",
+    "Entertainment": "🎬",
+    "Shopping": "🛍️",
+    "Finance": "💳",
+    "Email & Accounts": "✉️",
+    "Travel": "✈️",
+    "Education": "📚",
+    "Productivity": "💼",
+    "Delivery": "🚚",
+    "Dating": "❤️",
+    "Communities": "👥",
+    "Technology": "💻",
+    "Other Services": "✨"
+};
+
+const servicesElement = document.getElementById("services");
+const emptyElement = document.getElementById("empty");
+const searchInput = document.getElementById("search");
+const categorySelect = document.getElementById("category");
+const countrySelect = document.getElementById("country");
+const serviceCount = document.getElementById("serviceCount");
+const resultsText = document.getElementById("resultsText");
+
+const allServices = [];
+
+Object.entries(catalogue).forEach(([category, names]) => {
+
+    names.forEach(name => {
+
+        allServices.push({
+            name: name,
+            category: category,
+            icon: categoryIcons[category]
+        });
+
     });
 
-    empty.style.display = visibleCount === 0 ? "block" : "none";
+});
+
+// Render the catalogue
+function renderServices() {
+
+    const query = searchInput.value.toLowerCase().trim();
+    const selectedCategory = categorySelect.value;
+
+    servicesElement.innerHTML = "";
+
+    const filtered = allServices.filter(item => {
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            item.category === selectedCategory;
+
+        const matchesSearch =
+            item.name.toLowerCase().includes(query) ||
+            item.category.toLowerCase().includes(query);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    serviceCount.textContent =
+        filtered.length + " services";
+
+    resultsText.textContent =
+        "Showing " + filtered.length + " services";
+
+    if (filtered.length === 0) {
+
+        emptyElement.style.display = "block";
+        servicesElement.appendChild(emptyElement);
+
+        return;
+
+    }
+
+    emptyElement.style.display = "none";
+
+    filtered.forEach(item => {
+
+        const card = document.createElement("article");
+        card.className = "service-card";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const icon = document.createElement("div");
+        icon.className = "service-icon";
+        icon.textContent = item.icon;
+
+        const titleArea = document.createElement("div");
+
+        const title = document.createElement("h3");
+        title.textContent = item.name;
+
+        const category = document.createElement("div");
+        category.className = "category-label";
+        category.textContent = item.category;
+
+        titleArea.appendChild(title);
+        titleArea.appendChild(category);
+
+        top.appendChild(icon);
+        top.appendChild(titleArea);
+
+        const description = document.createElement("p");
+        description.textContent =
+            "Catalogue listing. Supplier availability and platform eligibility have not yet been confirmed.";
+
+        const footer = document.createElement("div");
+        footer.className = "service-footer";
+
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = "Price pending";
+
+        const status = document.createElement("span");
+        status.className = "status";
+        status.textContent = "Coming soon";
+
+        footer.appendChild(price);
+        footer.appendChild(status);
+
+        card.appendChild(top);
+        card.appendChild(description);
+        card.appendChild(footer);
+
+        servicesElement.appendChild(card);
+
+    });
+
 }
 
-country.addEventListener("change", filterServices);
-service.addEventListener("change", filterServices);
-search.addEventListener("input", filterServices);
+// Search and category filtering
+searchInput.addEventListener("input", renderServices);
+
+categorySelect.addEventListener("change", renderServices);
+
+// Country selection is a future supplier preference.
+// It does not claim that a service is available in that country.
+countrySelect.addEventListener("change", function() {
+
+    const country = this.value;
+
+    if (country === "all") {
+        return;
+    }
+
+    console.log("Selected preferred country:", country);
+
+});
+
+// Popular search buttons
+document.querySelectorAll(".popular-chip").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        searchInput.value = this.dataset.search;
+
+        categorySelect.value = "all";
+
+        renderServices();
+
+        document.getElementById("services").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
+});
+
+// Initial catalogue
+renderServices();
+
 </script>
 
 </body>
