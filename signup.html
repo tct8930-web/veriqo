@@ -2,126 +2,343 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#F5F1E8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172535">
 
-    <title>Create Account | VERIQO</title>
+<title>Create Account | VERIQO</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #F5F1E8;
-            color: #243447;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
+<style>
+:root {
+    --cream: #F5F1E8;
+    --light: #FBF9F4;
+    --navy: #243447;
+    --dark: #172535;
+    --gold: #B99A72;
+    --gold-light: #D8BE98;
+    --white: #FFFFFF;
+    --text: #39485A;
+    --muted: #78818B;
+    --border: #E5DED1;
+}
 
-        .signup-box {
-            width: 100%;
-            max-width: 420px;
-            background: #FFFFFF;
-            padding: 32px 25px;
-            border-radius: 18px;
-            box-shadow: 0 8px 30px rgba(36,52,71,.08);
-        }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        .logo {
-            font-size: 28px;
-            font-weight: 800;
-            text-align: center;
-            letter-spacing: 2px;
-        }
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(185,154,114,.15), transparent 30%),
+        radial-gradient(circle at 90% 85%, rgba(36,52,71,.07), transparent 30%),
+        var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
 
-        .logo span {
-            color: #B99A72;
-        }
+/* HEADER */
 
-        .subtitle {
-            text-align: center;
-            color: #78818B;
-            margin: 10px 0 28px;
-            font-size: 14px;
-        }
+header {
+    padding: 22px 6%;
+}
 
-        label {
-            display: block;
-            margin: 16px 0 7px;
-            font-size: 14px;
-            font-weight: 600;
-        }
+.logo {
+    display: inline-block;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--navy);
+    text-decoration: none;
+    line-height: 1.1;
+}
 
-        input {
-            width: 100%;
-            padding: 14px;
-            border: 1px solid #E5DED1;
-            border-radius: 10px;
-            font-size: 15px;
-            outline: none;
-        }
+.logo span {
+    color: var(--gold);
+}
 
-        input:focus {
-            border-color: #B99A72;
-        }
+.logo small {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 5px;
+}
 
-        button {
-            width: 100%;
-            padding: 15px;
-            margin-top: 24px;
-            background: #243447;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+/* MAIN */
 
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 18px 55px;
+}
 
-        .links {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 14px;
-            line-height: 2;
-        }
+.signup-box {
+    width: 100%;
+    max-width: 470px;
+    background: rgba(255,255,255,.96);
+    padding: 39px 35px;
+    border: 1px solid rgba(229,222,209,.95);
+    border-radius: 22px;
+    box-shadow: 0 24px 65px rgba(36,52,71,.09);
+    animation: appear .6s ease;
+}
 
-        a {
-            color: #9B784E;
-            text-decoration: none;
-            font-weight: 600;
-        }
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-        #message {
-            margin-top: 15px;
-            font-size: 14px;
-            text-align: center;
-            line-height: 1.5;
-        }
-    </style>
+.card-top {
+    text-align: center;
+    margin-bottom: 29px;
+}
+
+.brand-mark {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 17px;
+    border-radius: 18px;
+    background: var(--navy);
+    display: grid;
+    place-items: center;
+    color: var(--gold-light);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 800;
+    box-shadow: 0 9px 20px rgba(36,52,71,.16);
+}
+
+.card-top h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* FORM */
+
+label {
+    display: block;
+    margin: 17px 0 7px;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #FFFEFC;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--navy);
+    outline: none;
+    transition: .25s;
+}
+
+input::placeholder {
+    color: #A5A8AA;
+}
+
+input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(185,154,114,.13);
+    background: white;
+}
+
+.password-input {
+    padding-right: 75px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #92734F;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    width: auto;
+    padding: 5px;
+}
+
+.password-note {
+    margin-top: 7px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* BUTTON */
+
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    background: linear-gradient(120deg, #243447, #172535);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 19px rgba(36,52,71,.15);
+    transition: .25s;
+}
+
+.submit-button:hover:not(:disabled) {
+    background: #30465E;
+    transform: translateY(-2px);
+}
+
+.submit-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* MESSAGE */
+
+#message {
+    margin-top: 16px;
+    padding: 0;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.7;
+    border-radius: 9px;
+}
+
+#message:not(:empty) {
+    padding: 11px;
+    background: #F5F1E8;
+}
+
+/* LINKS */
+
+.links {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 2.5;
+}
+
+.links a {
+    color: #96754F;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.links a:hover {
+    color: var(--navy);
+}
+
+.divider {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 18px;
+}
+
+.back-home {
+    text-align: center;
+    margin-top: 23px;
+    font-size: 12px;
+}
+
+.back-home a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.back-home a:hover {
+    color: var(--gold);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+    header {
+        padding: 18px 6%;
+    }
+
+    main {
+        padding: 15px 15px 35px;
+    }
+
+    .signup-box {
+        padding: 30px 22px;
+        border-radius: 18px;
+    }
+
+    .card-top h1 {
+        font-size: 27px;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-    <main class="signup-box">
+<header>
+    <a href="index.html" class="logo">
+        VERI<span>Q</span>O
+        <small>DIGITAL VERIFICATION HUB</small>
+    </a>
+</header>
 
-        <div class="logo">VERI<span>QO</span></div>
+<main>
 
-        <p class="subtitle">
-            Create your VERIQO account
-        </p>
+    <div class="signup-box">
+
+        <div class="card-top">
+
+            <div class="brand-mark">V</div>
+
+            <h1>Create Your Account</h1>
+
+            <p class="subtitle">
+                Welcome to VERIQO. Let's get you started.
+            </p>
+
+        </div>
 
         <form id="signupForm">
 
@@ -138,33 +355,57 @@
             <input
                 type="email"
                 id="email"
-                placeholder="Enter your email"
+                placeholder="Enter your email address"
                 autocomplete="email"
                 required
             >
 
-            <label for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                placeholder="Create a password"
-                autocomplete="new-password"
-                minlength="8"
-                required
-            >
+            <label for="password">Create Password</label>
+
+            <div class="input-wrap">
+                <input
+                    type="password"
+                    id="password"
+                    class="password-input"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+                <button
+                    type="button"
+                    class="toggle-password"
+                    data-target="password"
+                    aria-label="Show password"
+                >SHOW</button>
+            </div>
+
+            <p class="password-note">
+                Use at least 8 characters for your password.
+            </p>
 
             <label for="confirmPassword">Confirm Password</label>
-            <input
-                type="password"
-                id="confirmPassword"
-                placeholder="Enter password again"
-                autocomplete="new-password"
-                minlength="8"
-                required
-            >
 
-            <button type="submit" id="signupButton">
-                Create Account
+            <div class="input-wrap">
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    class="password-input"
+                    placeholder="Enter your password again"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+                <button
+                    type="button"
+                    class="toggle-password"
+                    data-target="confirmPassword"
+                    aria-label="Show password"
+                >SHOW</button>
+            </div>
+
+            <button type="submit" class="submit-button" id="signupButton">
+                Create My Account →
             </button>
 
             <p id="message" role="status" aria-live="polite"></p>
@@ -172,87 +413,126 @@
         </form>
 
         <div class="links">
-            Already have an account?
+
+            Already have a VERIQO account?
             <a href="login.html">Login</a>
-            <br>
-            <a href="forgot-password.html">Forgot Password?</a>
+
+            <div class="divider">
+                <a href="forgot-password.html">Forgot your password?</a>
+            </div>
+
         </div>
 
-    </main>
+        <div class="back-home">
+            <a href="index.html">← Back to Homepage</a>
+        </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="config.js"></script>
+    </div>
 
-    <script>
-        const signupForm = document.getElementById("signupForm");
-        const message = document.getElementById("message");
-        const signupButton = document.getElementById("signupButton");
+</main>
 
-        signupForm.addEventListener("submit", async function(event) {
-            event.preventDefault();
+<footer>
+    © 2026 VERIQO. All rights reserved.
+</footer>
 
-            const fullName = document.getElementById("fullname").value.trim();
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value;
-            const confirmPassword = document.getElementById("confirmPassword").value;
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 
-            if (password !== confirmPassword) {
-                message.textContent = "Passwords do not match.";
-                message.style.color = "red";
-                return;
-            }
+<script>
+const signupForm = document.getElementById("signupForm");
+const message = document.getElementById("message");
+const signupButton = document.getElementById("signupButton");
 
-            if (password.length < 8) {
-                message.textContent = "Password must contain at least 8 characters.";
-                message.style.color = "red";
-                return;
-            }
+document.querySelectorAll(".toggle-password").forEach(function(button) {
+    button.addEventListener("click", function() {
+        const input = document.getElementById(this.dataset.target);
 
-            if (typeof supabaseClient === "undefined") {
-                message.textContent = "Connection error. Please try again later.";
-                message.style.color = "red";
-                return;
-            }
+        if (input.type === "password") {
+            input.type = "text";
+            this.textContent = "HIDE";
+            this.setAttribute("aria-label", "Hide password");
+        } else {
+            input.type = "password";
+            this.textContent = "SHOW";
+            this.setAttribute("aria-label", "Show password");
+        }
+    });
+});
 
-            signupButton.disabled = true;
-            signupButton.textContent = "Creating account...";
-            message.textContent = "Please wait...";
-            message.style.color = "#243447";
+signupForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-            try {
-                const { data, error } = await supabaseClient.auth.signUp({
-                    email: email,
-                    password: password,
-                    options: {
-                        data: {
-                            full_name: fullName
-                        }
-                    }
-                });
+    const fullName = document.getElementById("fullname").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
 
-                if (error) {
-                    throw error;
+    message.textContent = "";
+
+    if (!fullName) {
+        message.textContent = "Please enter your full name.";
+        message.style.color = "#B42318";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        message.textContent = "Your passwords do not match.";
+        message.style.color = "#B42318";
+        return;
+    }
+
+    if (password.length < 8) {
+        message.textContent = "Password must contain at least 8 characters.";
+        message.style.color = "#B42318";
+        return;
+    }
+
+    if (typeof supabaseClient === "undefined") {
+        message.textContent = "Connection error. Please try again later.";
+        message.style.color = "#B42318";
+        return;
+    }
+
+    signupButton.disabled = true;
+    signupButton.textContent = "Creating your account...";
+    message.textContent = "Please wait while we create your account.";
+    message.style.color = "#243447";
+
+    try {
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    full_name: fullName
                 }
-
-                if (data.session) {
-                    message.textContent = "Your account has been created successfully!";
-                } else {
-                    message.textContent = "Account created! Please check your email for a verification link.";
-                }
-
-                message.style.color = "green";
-                signupForm.reset();
-
-            } catch (error) {
-                message.textContent = error.message || "Registration failed. Please try again.";
-                message.style.color = "red";
-
-            } finally {
-                signupButton.disabled = false;
-                signupButton.textContent = "Create Account";
             }
         });
-    </script>
+
+        if (error) {
+            throw error;
+        }
+
+        if (data.session) {
+            message.textContent = "Your account has been created successfully!";
+            message.style.color = "#287A43";
+        } else {
+            message.textContent = "Account created! Please check your email for a verification link.";
+            message.style.color = "#287A43";
+        }
+
+        signupForm.reset();
+
+    } catch (error) {
+        message.textContent = error.message || "Registration failed. Please try again.";
+        message.style.color = "#B42318";
+
+    } finally {
+        signupButton.disabled = false;
+        signupButton.textContent = "Create My Account →";
+    }
+});
+</script>
 
 </body>
 </html>
