@@ -2,296 +2,708 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#F5F1E8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F5F1E8">
 
-    <title>VERIQO - Digital Verification Hub</title>
+<title>VERIQO - Your Digital Verification Hub</title>
+<meta name="description" content="Discover VERIQO, your digital verification hub for supported virtual numbers and SMS verification services.">
 
-    <meta name="description" content="VERIQO is your digital verification hub for virtual numbers and supported SMS verification services.">
+<style>
+:root {
+    --cream: #F5F1E8;
+    --navy: #243447;
+    --dark: #172535;
+    --gold: #B99A72;
+    --white: #FFFFFF;
+    --text: #39485A;
+    --muted: #78818B;
+    --border: #E5DED1;
+}
 
-    <style>
-        :root {
-            --cotton: #F5F1E8;
-            --navy: #243447;
-            --navy-dark: #172535;
-            --gold: #B99A72;
-            --white: #FFFFFF;
-            --text: #39485A;
-            --muted: #78818B;
-            --border: #E5DED1;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: var(--cotton);
-            color: var(--navy);
-            line-height: 1.6;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 7%;
-            background: var(--cotton);
-            border-bottom: 1px solid var(--border);
-        }
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
-        .logo {
-            font-size: 27px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            color: var(--navy);
-        }
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
 
-        .logo span {
-            color: var(--gold);
-        }
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
 
-        .header-text {
-            font-size: 13px;
-            color: var(--text);
-        }
+/* HEADER */
 
-        .hero {
-            text-align: center;
-            padding: 100px 20px 90px;
-        }
+header {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    background: rgba(245,241,232,0.96);
+}
 
-        .hero-label {
-            display: inline-block;
-            background: #EAE2D5;
-            color: var(--navy);
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: bold;
-            margin-bottom: 25px;
-        }
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
 
-        .hero h1 {
-            font-size: clamp(34px, 7vw, 55px);
-            line-height: 1.15;
-            margin-bottom: 22px;
-            color: var(--navy);
-        }
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--navy);
+}
 
-        .hero h1 span {
-            color: var(--gold);
-        }
+.logo span {
+    color: var(--gold);
+}
 
-        .hero p {
-            max-width: 550px;
-            margin: 0 auto 32px;
-            color: var(--muted);
-            font-size: 16px;
-            line-height: 1.9;
-        }
+.logo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: -5px;
+}
 
-        .primary-btn {
-            display: inline-block;
-            background: var(--navy);
-            color: var(--white);
-            border: none;
-            padding: 15px 32px;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            text-decoration: none;
-            transition: 0.2s;
-        }
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 14px;
+    font-weight: 600;
+}
 
-        .primary-btn:hover {
-            background: var(--navy-dark);
-            transform: translateY(-2px);
-        }
+.nav-links a:hover {
+    color: var(--gold);
+}
 
-        .services {
-            padding: 55px 7% 85px;
-            text-align: center;
-            background: var(--white);
-        }
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+}
 
-        .section-label {
-            color: var(--gold);
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
+.btn {
+    display: inline-block;
+    padding: 12px 21px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    transition: 0.25s;
+}
 
-        .services h2 {
-            font-size: 30px;
-            margin: 10px 0 12px;
-        }
+.btn-primary {
+    background: var(--navy);
+    color: white;
+}
 
-        .section-description {
-            color: var(--muted);
-            margin-bottom: 35px;
-        }
+.btn-primary:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
 
-        .service-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            max-width: 1050px;
-            margin: auto;
-        }
+.btn-outline {
+    border: 1px solid var(--navy);
+    color: var(--navy);
+}
 
-        .service-card {
-            background: var(--cotton);
-            border: 1px solid var(--border);
-            padding: 30px 22px;
-            border-radius: 16px;
-            text-align: left;
-            transition: 0.2s;
-        }
+.btn-outline:hover {
+    background: var(--navy);
+    color: white;
+}
 
-        .service-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--gold);
-        }
+/* HERO */
 
-        .service-icon {
-            width: 48px;
-            height: 48px;
-            background: var(--navy);
-            color: var(--white);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
-            font-size: 21px;
-            margin-bottom: 20px;
-        }
+.hero {
+    padding: 90px 0 85px;
+}
 
-        .service-card h3 {
-            margin-bottom: 10px;
-            font-size: 18px;
-        }
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 55px;
+}
 
-        .service-card p {
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.8;
-        }
+.eyebrow {
+    display: inline-block;
+    background: #EAE1D2;
+    color: #8B704F;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 22px;
+}
 
-        .about {
-            padding: 75px 20px;
-            text-align: center;
-        }
+.hero h1 {
+    font-size: clamp(42px, 6vw, 65px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    color: var(--navy);
+    margin-bottom: 22px;
+}
 
-        .about h2 {
-            font-size: 28px;
-            margin-bottom: 15px;
-        }
+.hero h1 span {
+    color: var(--gold);
+}
 
-        .about p {
-            max-width: 600px;
-            margin: auto;
-            color: var(--muted);
-        }
+.hero p {
+    max-width: 510px;
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
 
-        footer {
-            background: var(--navy);
-            color: var(--white);
-            text-align: center;
-            padding: 30px 20px;
-            font-size: 13px;
-        }
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
 
-        footer span {
-            color: var(--gold);
-            font-weight: bold;
-        }
+.hero-note {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--muted);
+}
 
-        @media (max-width: 700px) {
-            header {
-                padding: 18px 5%;
-            }
+/* PREVIEW */
 
-            .header-text {
-                font-size: 11px;
-            }
+.preview {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 22px 55px rgba(36,52,71,0.09);
+    transform: rotate(1deg);
+}
 
-            .hero {
-                padding: 75px 20px;
-            }
+.preview-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
 
-            .service-grid {
-                grid-template-columns: 1fr;
-            }
+.preview-title {
+    font-weight: 800;
+    color: var(--navy);
+}
 
-            .services h2 {
-                font-size: 26px;
-            }
-        }
-    </style>
+.status {
+    background: #E8F2E9;
+    color: #47784D;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.preview-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.preview-box {
+    background: var(--cream);
+    padding: 17px;
+    border-radius: 13px;
+    margin-bottom: 15px;
+}
+
+.preview-box strong {
+    color: var(--navy);
+    display: block;
+    font-size: 17px;
+}
+
+.preview-box span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.preview-service {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border);
+    padding: 13px;
+    border-radius: 11px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.preview-service strong {
+    color: var(--navy);
+}
+
+.preview-bottom {
+    text-align: center;
+    background: var(--navy);
+    color: white;
+    padding: 13px;
+    border-radius: 10px;
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* TRUST STRIP */
+
+.trust {
+    background: var(--navy);
+    padding: 25px 0;
+    color: white;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    gap: 20px;
+}
+
+.trust-item strong {
+    display: block;
+    font-size: 16px;
+}
+
+.trust-item span {
+    font-size: 12px;
+    color: #D1D8E0;
+}
+
+/* GENERAL SECTIONS */
+
+section.content-section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+    font-size: 35px;
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 14px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 30px 25px;
+    border-radius: 17px;
+    transition: 0.25s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(36,52,71,0.08);
+}
+
+.service-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: #F0E8DA;
+    border-radius: 14px;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* HOW IT WORKS */
+
+.steps-section {
+    background: #EEE8DC;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step {
+    text-align: center;
+    padding: 25px;
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    background: var(--navy);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    margin: 0 auto 17px;
+    font-weight: 800;
+}
+
+.step h3 {
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ABOUT */
+
+.about-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 45px;
+    text-align: center;
+    max-width: 800px;
+    margin: auto;
+}
+
+.about-box h2 {
+    color: var(--navy);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.about-box p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* CTA */
+
+.cta {
+    background: var(--navy);
+    color: white;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.cta h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.cta p {
+    color: #D1D8E0;
+    margin-bottom: 25px;
+}
+
+.cta .btn {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 35px 0;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-content p {
+    color: #C0C8D1;
+    font-size: 12px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .preview {
+        transform: none;
+    }
+
+    .services-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section.content-section {
+        padding: 65px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .about-box {
+        padding: 30px 20px;
+    }
+
+    .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 430px) {
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-buttons {
+        gap: 6px;
+    }
+
+    .nav-buttons .btn {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
+<header>
+    <div class="container navbar">
 
-    <header>
-        <div class="logo">VERIQ<span>O</span></div>
-        <div class="header-text">Digital Verification Hub</div>
-    </header>
-
-    <!-- HERO SECTION -->
-
-    <section class="hero">
-
-        <div class="hero-label">
-            YOUR DIGITAL VERIFICATION HUB
-        </div>
-
-        <h1>
-            Verification Made
-            <span>Simple.</span>
-        </h1>
-
-        <p>
-            Welcome to VERIQO. Explore digital verification
-            services, supported virtual numbers and a simple
-            way to manage your account.
-        </p>
-
-        <!-- GET STARTED BUTTON -->
-
-        <a href="signup.html" class="primary-btn">
-            Get Started
+        <a href="index.html" class="logo">
+            VERI<span>Q</span>O
+            <small>DIGITAL VERIFICATION HUB</small>
         </a>
 
-    </section>
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About</a>
+        </nav>
 
-    <!-- SERVICES SECTION -->
+        <div class="nav-buttons">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        </div>
 
-    <section class="services">
+    </div>
+</header>
 
-        <div class="section-label">WHAT WE OFFER</div>
+<main>
 
-        <h2>Explore Our Services</h2>
+<section class="hero" id="home">
+    <div class="container hero-grid">
 
-        <p class="section-description">
-            Digital services designed around simplicity and security.
-        </p>
+        <div>
+            <span class="eyebrow">YOUR DIGITAL VERIFICATION HUB</span>
 
-        <div class="service-grid">
+            <h1>
+                Verification<br>
+                Made <span>Simple.</span>
+            </h1>
+
+            <p>
+                Welcome to VERIQO. Explore supported digital
+                verification services, discover available virtual
+                numbers and manage your account in one place.
+            </p>
+
+            <div class="hero-actions">
+                <a href="signup.html" class="btn btn-primary">
+                    Get Started →
+                </a>
+
+                <a href="#services" class="btn btn-outline">
+                    Explore Services
+                </a>
+            </div>
+
+            <div class="hero-note">
+                Simple experience. Clear choices. One platform.
+            </div>
+        </div>
+
+        <div class="preview">
+
+            <div class="preview-top">
+                <div class="preview-title">VERIQO Services</div>
+                <div class="status">Platform Preview</div>
+            </div>
+
+            <div class="preview-label">Discover your options</div>
+
+            <div class="preview-box">
+                <span>Virtual number marketplace</span>
+                <strong>Choose a country</strong>
+            </div>
+
+            <div class="preview-service">
+                <span>🌍 Country selection</span>
+                <strong>Explore</strong>
+            </div>
+
+            <div class="preview-service">
+                <span>📱 SMS verification</span>
+                <strong>Explore</strong>
+            </div>
+
+            <div class="preview-service">
+                <span>🔐 Account management</span>
+                <strong>Manage</strong>
+            </div>
+
+            <div class="preview-bottom">
+                Your Digital Verification Hub
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<div class="trust">
+    <div class="container trust-grid">
+
+        <div class="trust-item">
+            <strong>Simple Experience</strong>
+            <span>Easy-to-use platform</span>
+        </div>
+
+        <div class="trust-item">
+            <strong>Clear Information</strong>
+            <span>Know what you're selecting</span>
+        </div>
+
+        <div class="trust-item">
+            <strong>Account Access</strong>
+            <span>Manage your account in one place</span>
+        </div>
+
+    </div>
+</div>
+
+<section class="content-section" id="services">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">WHAT WE OFFER</span>
+            <h2>Everything Starts Here</h2>
+            <p>
+                Discover the services VERIQO is being built to provide,
+                with a simple and organized experience.
+            </p>
+        </div>
+
+        <div class="services-grid">
 
             <div class="service-card">
-                <div class="service-icon">✓</div>
+                <div class="service-icon">📱</div>
+                <h3>Virtual Numbers</h3>
+                <p>
+                    Explore supported countries and virtual number
+                    options as they become available.
+                </p>
+            </div>
 
+            <div class="service-card">
+                <div class="service-icon">✉️</div>
                 <h3>SMS Verification</h3>
-
                 <p>
                     Access supported SMS verification services
                     through approved providers.
@@ -299,63 +711,127 @@
             </div>
 
             <div class="service-card">
-                <div class="service-icon">#</div>
-
-                <h3>Virtual Numbers</h3>
-
+                <div class="service-icon">🔐</div>
+                <h3>Account Management</h3>
                 <p>
-                    Explore available virtual number services
-                    and supported countries.
-                </p>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">◇</div>
-
-                <h3>Secure Account</h3>
-
-                <p>
-                    Manage your account and keep track of
-                    your verification activity.
+                    Manage your VERIQO account and keep track
+                    of your platform activity.
                 </p>
             </div>
 
         </div>
+    </div>
+</section>
 
-    </section>
+<section class="content-section steps-section" id="how-it-works">
+    <div class="container">
 
-    <!-- ABOUT SECTION -->
+        <div class="section-heading">
+            <span class="eyebrow">GETTING STARTED</span>
+            <h2>How VERIQO Works</h2>
+            <p>
+                A simple journey designed to make digital
+                verification easier to understand.
+            </p>
+        </div>
 
-    <section class="about">
+        <div class="steps-grid">
 
-        <h2>Welcome to VERIQO</h2>
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Create Your Account</h3>
+                <p>
+                    Sign up and create your personal VERIQO account.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>Explore Services</h3>
+                <p>
+                    Browse supported countries and services when
+                    they are available.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Manage Your Activity</h3>
+                <p>
+                    Use your dashboard to manage your account
+                    and supported verification activity.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="content-section" id="about">
+    <div class="container">
+
+        <div class="about-box">
+            <span class="eyebrow">ABOUT VERIQO</span>
+
+            <h2>Built Around Simplicity.</h2>
+
+            <p>
+                VERIQO is being developed as a digital verification
+                hub designed to make supported virtual number and
+                SMS verification services easier to explore and manage.
+
+                Our goal is to create a clear, accessible and
+                user-friendly platform where customers can discover
+                available services and manage their accounts with ease.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="cta">
+    <div class="container">
+
+        <h2>Your Verification Journey Starts Here.</h2>
 
         <p>
-            Our goal is to make digital verification services
-            simple, accessible and easy to manage.
-            We are building a platform focused on convenience
-            and reliable service.
+            Create your VERIQO account and be part of the journey.
         </p>
 
-    </section>
+        <a href="signup.html" class="btn">
+            Create Your Account →
+        </a>
 
-    <!-- FOOTER -->
+    </div>
+</section>
 
-    <footer>
+</main>
 
-        <p>
-            © 2026 <span>VERIQO</span>.
-            All rights reserved.
-        </p>
+<footer>
+    <div class="container footer-content">
 
-        <p>Your Digital Verification Hub.</p>
+        <div>
+            <div class="logo" style="color:white;">
+                VERI<span>Q</span>O
+            </div>
 
-    </footer>
+            <p>© 2026 VERIQO. All rights reserved.</p>
+            <p>Your Digital Verification Hub.</p>
+        </div>
 
-    <!-- SUPABASE CONNECTION -->
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="#about">About</a>
+        </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="config.js"></script>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 
 </body>
 </html>
