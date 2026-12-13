@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F5F1E8">
+
   <title>My Numbers | VERIQO</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,11 @@
       --white: #FFFFFF;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       background: var(--cotton);
@@ -51,7 +55,9 @@
       letter-spacing: 2px;
     }
 
-    .logo span { color: var(--gold); }
+    .logo span {
+      color: var(--gold);
+    }
 
     .back {
       color: white;
@@ -65,7 +71,9 @@
       padding: 0 18px 50px;
     }
 
-    .heading { margin-bottom: 25px; }
+    .heading {
+      margin-bottom: 25px;
+    }
 
     h1 {
       font-family: 'Playfair Display', serif;
@@ -105,7 +113,9 @@
       color: var(--navy);
     }
 
-    .panel { margin-bottom: 20px; }
+    .panel {
+      margin-bottom: 20px;
+    }
 
     .panel h2 {
       color: var(--navy);
@@ -113,7 +123,7 @@
       margin-bottom: 8px;
     }
 
-    .panel p {
+    .panel > p {
       color: var(--muted);
       font-size: 13px;
       line-height: 1.7;
@@ -137,17 +147,6 @@
       margin-bottom: 7px;
     }
 
-    .notice {
-      background: #F8F4EC;
-      border: 1px solid var(--border);
-      padding: 15px;
-      border-radius: 12px;
-      margin-top: 15px;
-      font-size: 12px;
-      line-height: 1.7;
-      color: var(--text);
-    }
-
     .button {
       display: inline-block;
       margin-top: 17px;
@@ -160,6 +159,17 @@
       font-weight: 700;
     }
 
+    .notice {
+      background: #F8F4EC;
+      border: 1px solid var(--border);
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 15px;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
     .status {
       display: inline-block;
       padding: 6px 10px;
@@ -170,6 +180,67 @@
       font-weight: 700;
     }
 
+    .number-card {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 17px;
+      margin-top: 15px;
+      background: #FFFEFC;
+    }
+
+    .number-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 13px;
+    }
+
+    .phone {
+      color: var(--navy);
+      font-size: 19px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .detail small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 5px;
+    }
+
+    .detail strong {
+      color: var(--text);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .message {
+      display: none;
+      margin-top: 15px;
+      padding: 13px;
+      border-radius: 10px;
+      background: #F8F4EC;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -178,8 +249,17 @@
     }
 
     @media(max-width: 500px) {
-      h1 { font-size: 28px; }
-      .stat { padding: 15px; }
+      h1 {
+        font-size: 28px;
+      }
+
+      .stat {
+        padding: 15px;
+      }
+
+      .details {
+        grid-template-columns: 1fr 1fr;
+      }
     }
   </style>
 </head>
@@ -205,32 +285,40 @@
   <section class="stats">
     <div class="stat">
       <small>Saved Numbers</small>
-      <strong>0</strong>
+      <strong id="numberCount">0</strong>
     </div>
 
     <div class="stat">
       <small>SMS Requests</small>
-      <strong>0</strong>
+      <strong>Coming soon</strong>
     </div>
   </section>
 
   <section class="panel">
     <h2>Your saved numbers</h2>
     <p>
-      Numbers you purchase through VERIQO will appear here.
+      Your purchased numbers will appear here.
     </p>
 
-    <div class="empty">
+    <div id="numbersLoading" class="loading">
+      Loading your numbers...
+    </div>
+
+    <div id="numbersList"></div>
+
+    <div id="emptyNumbers" class="empty" style="display:none;">
       <div class="symbol">📱</div>
       <h3>No saved numbers yet</h3>
       <p>
-        Once you purchase a number, you will be able to manage it here.
+        Once you purchase a number through VERIQO, it can appear here.
       </p>
 
       <a class="button" href="virtual-numbers.html">
         Explore Services
       </a>
     </div>
+
+    <div id="numbersError" class="message"></div>
   </section>
 
   <section class="panel">
@@ -240,21 +328,15 @@
     </p>
 
     <div class="notice">
-      <strong>Important:</strong> Reusing a number depends on supplier availability, reservation rules and the supported service. This feature is not active yet.
+      <strong>Important:</strong> Reusing a number depends on supplier availability, reservation rules and supported services. Repeat SMS is not active yet.
     </div>
   </section>
 
   <section class="panel">
     <h2>Order history</h2>
     <p>
-      Your previous number purchases and SMS requests will be displayed here once the order system is connected.
+      Your saved number records will be shown above. A separate SMS request history will be added when the SMS order system is connected.
     </p>
-
-    <div class="empty">
-      <div class="symbol">📋</div>
-      <h3>No orders yet</h3>
-      <p>Your order history will appear here.</p>
-    </div>
   </section>
 
 </main>
@@ -262,6 +344,136 @@
 <footer>
   © 2026 VERIQO. All rights reserved.
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<script>
+  const numberCount = document.getElementById("numberCount");
+  const numbersLoading = document.getElementById("numbersLoading");
+  const numbersList = document.getElementById("numbersList");
+  const emptyNumbers = document.getElementById("emptyNumbers");
+  const numbersError = document.getElementById("numbersError");
+
+  function safeText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char];
+    });
+  }
+
+  function formatDate(value) {
+    if (!value) return "Not available";
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return "Not available";
+
+    return date.toLocaleDateString("en-NG", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+  }
+
+  function showError(message) {
+    numbersError.style.display = "block";
+    numbersError.textContent = message;
+  }
+
+  async function loadMyNumbers() {
+    try {
+      const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+      if (sessionError) throw sessionError;
+
+      const session = sessionData.session;
+
+      if (!session) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const userId = session.user.id;
+
+      const { data, error } = await supabaseClient
+        .from("user_numbers")
+        .select("id, phone_number, country, service, supplier_name, status, purchased_at, created_at")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      numbersLoading.style.display = "none";
+
+      const numbers = data || [];
+
+      numberCount.textContent = numbers.length;
+
+      if (numbers.length === 0) {
+        emptyNumbers.style.display = "block";
+        return;
+      }
+
+      numbersList.innerHTML = numbers.map(function(number) {
+        const phone = safeText(number.phone_number);
+        const country = safeText(number.country || "Not specified");
+        const service = safeText(number.service || "Not specified");
+        const supplier = safeText(number.supplier_name || "Not specified");
+        const status = safeText(number.status || "active");
+        const date = safeText(formatDate(number.purchased_at || number.created_at));
+
+        return `
+          <div class="number-card">
+            <div class="number-top">
+              <div class="phone">${phone}</div>
+              <span class="status">${status}</span>
+            </div>
+
+            <div class="details">
+              <div class="detail">
+                <small>Country</small>
+                <strong>${country}</strong>
+              </div>
+
+              <div class="detail">
+                <small>Service</small>
+                <strong>${service}</strong>
+              </div>
+
+              <div class="detail">
+                <small>Supplier</small>
+                <strong>${supplier}</strong>
+              </div>
+
+              <div class="detail">
+                <small>Purchased</small>
+                <strong>${date}</strong>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+    } catch (error) {
+      console.error("My Numbers error:", error);
+
+      numbersLoading.style.display = "none";
+
+      showError(
+        "We couldn't load your numbers. Please refresh the page and try again. If the problem continues, contact support."
+      );
+    }
+  }
+
+  loadMyNumbers();
+</script>
 
 </body>
 </html>
