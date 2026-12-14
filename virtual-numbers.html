@@ -22,6 +22,8 @@
     --muted: #78818B;
     --border: #E5DED1;
     --white: #FFFFFF;
+    --success: #32765D;
+    --success-bg: #EDF6F0;
 }
 
 * {
@@ -38,13 +40,17 @@ body {
 }
 
 header {
-    background: white;
+    background: rgba(255,255,255,.96);
     border-bottom: 1px solid var(--border);
     padding: 17px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(12px);
 }
 
 .logo {
@@ -73,24 +79,15 @@ header {
 }
 
 .hero {
-    background: linear-gradient(125deg, #243447, #172535);
+    background:
+        radial-gradient(circle at 90% 10%, rgba(185,154,114,.2), transparent 30%),
+        linear-gradient(125deg, var(--navy), var(--navy-dark));
     color: white;
-    padding: 42px 35px;
-    border-radius: 20px;
-    margin-bottom: 25px;
+    padding: 48px 38px;
+    border-radius: 23px;
+    margin-bottom: 22px;
     position: relative;
     overflow: hidden;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 230px;
-    height: 230px;
-    border: 1px solid rgba(185,154,114,.3);
-    border-radius: 50%;
-    right: -65px;
-    top: -80px;
 }
 
 .eyebrow {
@@ -98,31 +95,48 @@ header {
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
-    margin-bottom: 12px;
+    margin-bottom: 13px;
 }
 
 .hero h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(30px, 5vw, 44px);
-    margin-bottom: 12px;
+    font-size: clamp(30px, 5vw, 45px);
+    margin-bottom: 13px;
 }
 
 .hero p {
     color: #D5DCE3;
-    max-width: 570px;
+    max-width: 590px;
     font-size: 14px;
-    line-height: 1.8;
+    line-height: 1.9;
+}
+
+.trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.trust-item {
+    border: 1px solid rgba(255,255,255,.17);
+    background: rgba(255,255,255,.07);
+    padding: 9px 12px;
+    border-radius: 30px;
+    color: #F5F1E8;
+    font-size: 10px;
+    font-weight: 700;
 }
 
 .notice {
-    background: #FFF9ED;
-    border: 1px solid #E9D9B9;
-    color: #705B3E;
-    border-radius: 12px;
-    padding: 16px 18px;
+    background: var(--success-bg);
+    border: 1px solid #D5E8D9;
+    color: #426A51;
+    border-radius: 13px;
+    padding: 15px 18px;
     font-size: 12px;
     line-height: 1.8;
-    margin-bottom: 30px;
+    margin-bottom: 31px;
 }
 
 .catalogue-top {
@@ -136,7 +150,7 @@ header {
 
 .section-title {
     font-family: 'Playfair Display', serif;
-    font-size: 25px;
+    font-size: 26px;
     color: var(--navy);
     margin-bottom: 7px;
 }
@@ -160,12 +174,12 @@ header {
 .filters {
     background: white;
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 17px;
     padding: 21px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 17px;
-    margin-bottom: 24px;
+    margin-bottom: 26px;
 }
 
 .field label {
@@ -181,7 +195,7 @@ header {
     width: 100%;
     padding: 14px;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 11px;
     background: #FCFBF8;
     color: var(--navy);
     outline: none;
@@ -200,7 +214,7 @@ header {
 }
 
 .popular {
-    margin-bottom: 27px;
+    margin-bottom: 29px;
 }
 
 .popular-title {
@@ -221,7 +235,7 @@ header {
     color: var(--navy);
     border: 1px solid var(--border);
     border-radius: 30px;
-    padding: 9px 14px;
+    padding: 10px 15px;
     font-family: inherit;
     font-size: 11px;
     font-weight: 700;
@@ -240,12 +254,12 @@ header {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 17px;
 }
 
 .results-heading h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 22px;
+    font-size: 23px;
     color: var(--navy);
 }
 
@@ -257,21 +271,21 @@ header {
 .services {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    gap: 15px;
 }
 
 .service-card {
     background: white;
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
+    border-radius: 17px;
+    padding: 19px;
     transition: .2s;
     min-width: 0;
 }
 
 .service-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 9px 22px rgba(36,52,71,.06);
+    box-shadow: 0 10px 25px rgba(36,52,71,.07);
     border-color: #D5C4A9;
 }
 
@@ -279,15 +293,15 @@ header {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 13px;
+    margin-bottom: 15px;
 }
 
 .service-icon {
-    width: 43px;
-    height: 43px;
+    width: 45px;
+    height: 45px;
     flex-shrink: 0;
     background: var(--cotton);
-    border-radius: 11px;
+    border-radius: 13px;
     display: grid;
     place-items: center;
     font-size: 20px;
@@ -308,14 +322,14 @@ header {
 .service-card p {
     color: var(--muted);
     font-size: 11px;
-    line-height: 1.7;
-    min-height: 37px;
+    line-height: 1.8;
+    min-height: 40px;
 }
 
 .service-footer {
     border-top: 1px solid var(--border);
-    margin-top: 14px;
-    padding-top: 13px;
+    margin-top: 15px;
+    padding-top: 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -323,9 +337,10 @@ header {
 }
 
 .price {
-    font-size: 11px;
+    font-size: 16px;
     color: var(--navy);
     font-weight: 800;
+    white-space: nowrap;
 }
 
 .status {
@@ -343,9 +358,9 @@ header {
     display: none;
     background: white;
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 15px;
     text-align: center;
-    padding: 35px 20px;
+    padding: 37px 20px;
     color: var(--muted);
     font-size: 13px;
     line-height: 1.8;
@@ -364,11 +379,11 @@ header {
 
 .retry-button {
     margin-top: 15px;
-    padding: 11px 20px;
+    padding: 12px 20px;
     background: var(--navy);
     color: white;
     border: none;
-    border-radius: 9px;
+    border-radius: 10px;
     font-family: inherit;
     font-weight: 700;
     cursor: pointer;
@@ -382,9 +397,9 @@ header {
 .info-panel {
     background: white;
     border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 20px;
-    margin-top: 28px;
+    border-radius: 16px;
+    padding: 22px;
+    margin-top: 30px;
 }
 
 .info-panel h3 {
@@ -396,14 +411,14 @@ header {
 .info-panel p {
     color: var(--muted);
     font-size: 12px;
-    line-height: 1.8;
+    line-height: 1.9;
 }
 
 footer {
     text-align: center;
     color: var(--muted);
     font-size: 11px;
-    padding: 30px 15px;
+    padding: 32px 15px;
 }
 
 @media (max-width: 800px) {
@@ -419,7 +434,7 @@ footer {
     }
 
     .hero {
-        padding: 31px 22px;
+        padding: 32px 22px;
     }
 
     .filters,
@@ -440,7 +455,7 @@ footer {
     }
 
     .service-card {
-        padding: 17px;
+        padding: 18px;
     }
 }
 </style>
@@ -457,48 +472,51 @@ footer {
 
     <section class="hero">
         <div class="eyebrow">VERIQO MARKETPLACE</div>
-        <h1>Explore Virtual Numbers</h1>
+        <h1>Find the service you need.</h1>
         <p>
-            Browse services currently returned by our connected
-            supplier. Service availability and prices can change.
+            Explore available verification services with clear,
+            upfront pricing in Naira. Simple, convenient and easy to use.
         </p>
+
+        <div class="trust-row">
+            <span class="trust-item">₦ Naira pricing</span>
+            <span class="trust-item">Live service catalogue</span>
+            <span class="trust-item">Simple search</span>
+        </div>
     </section>
 
     <div class="notice">
-        <strong>Live supplier catalogue:</strong>
-        These listings are retrieved from SMS Portal. The displayed
-        prices are supplier prices in USD, not VERIQO customer prices.
-        A listing does not guarantee that a number is available.
-        Purchases are not enabled on this page while integration,
-        payment and platform-policy checks are being completed.
+        <strong>Transparent pricing:</strong>
+        Prices are displayed in Naira. A service listing does not guarantee
+        that a number is currently available. Purchases are not enabled yet
+        while payment, supplier and security checks are being completed.
     </div>
 
     <section>
         <div class="catalogue-top">
             <div>
-                <h2 class="section-title">Available Services</h2>
+                <h2 class="section-title">Explore services</h2>
                 <p class="section-description">
-                    Services returned by the connected supplier.
+                    Find a service using search or the filters below.
                 </p>
             </div>
 
             <div class="count" id="serviceCount">
-                Loading services...
+                Loading...
             </div>
         </div>
 
         <div class="filters">
-
             <div class="field">
-                <label for="country">Supplier country</label>
+                <label for="country">Country</label>
                 <select id="country">
-                    <option value="all">All returned countries</option>
+                    <option value="all">All countries</option>
                     <option value="US">United States</option>
                 </select>
             </div>
 
             <div class="field">
-                <label for="category">Service category</label>
+                <label for="category">Category</label>
                 <select id="category">
                     <option value="all">All categories</option>
                     <option value="Social Media">Social Media</option>
@@ -524,11 +542,10 @@ footer {
                 <input
                     type="search"
                     id="search"
-                    placeholder="Search Discord, WhatsApp, Telegram..."
+                    placeholder="Try Discord, Telegram, WhatsApp..."
                     autocomplete="off"
                 >
             </div>
-
         </div>
     </section>
 
@@ -546,15 +563,13 @@ footer {
     </section>
 
     <div class="message-panel" id="loadingPanel" style="display:block;">
-        <strong>Loading supplier services...</strong>
-        Please wait while VERIQO contacts the supplier.
+        <strong>Preparing your catalogue...</strong>
+        Please wait while VERIQO loads available services and prices.
     </div>
 
     <div class="message-panel" id="errorPanel">
-        <strong>We couldn't load supplier services.</strong>
-        <span id="errorText">
-            Please try again.
-        </span>
+        <strong>We couldn't load the catalogue.</strong>
+        <span id="errorText">Please try again.</span>
         <br>
         <button class="retry-button" id="retryButton" type="button">
             Try again
@@ -563,37 +578,34 @@ footer {
 
     <section>
         <div class="results-heading">
-            <h2>Browse Services</h2>
+            <h2>Browse services</h2>
             <span id="resultsText">Loading...</span>
         </div>
 
         <div class="services" id="services">
             <div class="empty" id="empty">
-                No matching supplier services found.
-                Try another search or filter.
+                No matching services found. Try another search.
             </div>
         </div>
     </section>
 
     <section class="info-panel">
-        <h3>Important information</h3>
+        <h3>Before you continue</h3>
         <p>
-            Supplier prices are shown in USD and may change.
-            They are not the final prices customers will pay on VERIQO.
-            Actual number availability is confirmed only when a supplier
-            order is made. Purchasing is not enabled yet. VERIQO will
-            enable purchases only after supplier integration, payment
-            verification, platform-policy and security checks are complete.
+            Prices are shown in Naira and may change when supplier
+            costs or exchange rates change. Service listings do not
+            guarantee immediate number availability. Purchasing is
+            currently disabled while VERIQO completes its payment,
+            supplier and security checks.
         </p>
     </section>
 
 </main>
 
 <footer>
-    © 2026 VERIQO. All rights reserved.
+    © 2026 VERIQO. Your Digital Verification Hub.
 </footer>
 
-<!-- Load Supabase before your project configuration. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
@@ -611,7 +623,12 @@ const errorText = document.getElementById("errorText");
 const retryButton = document.getElementById("retryButton");
 
 let supplierServices = [];
-let advancedOptionsMarkup = 0;
+
+const nairaFormatter = new Intl.NumberFormat("en-NG", {
+    style: "currency",
+    currency: "NGN",
+    maximumFractionDigits: 0
+});
 
 const categoryIcons = {
     "Social Media": "🌐",
@@ -631,10 +648,6 @@ const categoryIcons = {
     "Other Services": "✨"
 };
 
-/*
-  These categories are display groupings only.
-  Services not listed here are placed under Other Services.
-*/
 const serviceCategories = {
     "Facebook": "Social Media",
     "Instagram": "Social Media",
@@ -706,14 +719,14 @@ function getServiceCountry(service) {
     return String(service.country || "").toUpperCase();
 }
 
-function getSupplierPrice(service) {
-    const price = Number(service.price);
+function getCustomerPrice(service) {
+    const price = Number(service.customer_price_ngn);
 
-    if (!Number.isFinite(price)) {
-        return "Supplier price unavailable";
+    if (!Number.isFinite(price) || price <= 0) {
+        return null;
     }
 
-    return "US$" + price.toFixed(2);
+    return nairaFormatter.format(price);
 }
 
 function showLoading() {
@@ -721,7 +734,7 @@ function showLoading() {
     errorPanel.style.display = "none";
     servicesElement.innerHTML = "";
     serviceCount.textContent = "Loading...";
-    resultsText.textContent = "Loading supplier catalogue...";
+    resultsText.textContent = "Preparing catalogue...";
 }
 
 function showError(message) {
@@ -730,7 +743,7 @@ function showError(message) {
     errorText.textContent = message;
     servicesElement.innerHTML = "";
     serviceCount.textContent = "Unavailable";
-    resultsText.textContent = "Supplier catalogue unavailable";
+    resultsText.textContent = "Catalogue unavailable";
 }
 
 function showCatalogue() {
@@ -768,7 +781,8 @@ function renderServices() {
     });
 
     serviceCount.textContent = filtered.length + " services";
-    resultsText.textContent = "Showing " + filtered.length + " supplier services";
+    resultsText.textContent =
+        "Showing " + filtered.length + " services";
 
     if (filtered.length === 0) {
         emptyElement.style.display = "block";
@@ -780,6 +794,7 @@ function renderServices() {
         const name = getServiceName(service);
         const category = getServiceCategory(service);
         const country = getServiceCountry(service);
+        const customerPrice = getCustomerPrice(service);
 
         const card = document.createElement("article");
         card.className = "service-card";
@@ -809,18 +824,19 @@ function renderServices() {
 
         const description = document.createElement("p");
         description.textContent =
-            "Listed by the connected SMS Portal supplier. Number availability is not guaranteed until checked with the supplier.";
+            "Explore this verification service. Number availability is confirmed when ordering is enabled.";
 
         const footer = document.createElement("div");
         footer.className = "service-footer";
 
         const price = document.createElement("span");
         price.className = "price";
-        price.textContent = getSupplierPrice(service);
+        price.textContent =
+            customerPrice || "Price unavailable";
 
         const status = document.createElement("span");
         status.className = "status";
-        status.textContent = "Not purchasable yet";
+        status.textContent = "Coming soon";
 
         footer.appendChild(price);
         footer.appendChild(status);
@@ -841,11 +857,10 @@ async function loadSupplierServices() {
     try {
         if (!window.supabaseClient) {
             throw new Error(
-                "Supabase client is not available. Please check config.js."
+                "Supabase is not connected. Please check config.js."
             );
         }
 
-        // Confirm the user has an active login session.
         const { data: sessionData, error: sessionError } =
             await window.supabaseClient.auth.getSession();
 
@@ -858,20 +873,16 @@ async function loadSupplierServices() {
             return;
         }
 
-        // The logged-in Supabase session is attached automatically.
-        // The SMS Portal supplier token is never sent from this page.
         const { data, error } =
             await window.supabaseClient.functions.invoke(
                 "smsportal-services",
-                {
-                    body: {}
-                }
+                { body: {} }
             );
 
         if (error) {
-            console.error("Supplier function error:", error);
+            console.error("Catalogue function error:", error);
             throw new Error(
-                "The supplier connection could not be completed. Please try again."
+                "We couldn't connect to the catalogue. Please try again."
             );
         }
 
@@ -879,30 +890,21 @@ async function loadSupplierServices() {
             throw new Error(
                 data && data.error
                     ? data.error
-                    : "The supplier did not return a successful response."
+                    : "The catalogue returned an invalid response."
             );
         }
 
         if (!Array.isArray(data.services)) {
-            throw new Error(
-                "The supplier response did not contain a valid service list."
-            );
+            throw new Error("The service list is invalid.");
         }
 
         supplierServices = data.services;
-        advancedOptionsMarkup =
-            Number(data.advanced_options_markup) || 0;
 
         showCatalogue();
 
         console.log(
-            "Supplier services loaded:",
+            "VERIQO services loaded:",
             supplierServices.length
-        );
-
-        console.log(
-            "Supplier advanced options markup:",
-            advancedOptionsMarkup
         );
 
     } catch (error) {
@@ -910,7 +912,7 @@ async function loadSupplierServices() {
 
         showError(
             error.message ||
-            "Something went wrong while loading supplier services."
+            "Something went wrong while loading the catalogue."
         );
 
     } finally {
@@ -919,12 +921,10 @@ async function loadSupplierServices() {
     }
 }
 
-// Search and filters
 searchInput.addEventListener("input", renderServices);
 categorySelect.addEventListener("change", renderServices);
 countrySelect.addEventListener("change", renderServices);
 
-// Popular search buttons
 document.querySelectorAll(".popular-chip").forEach(button => {
     button.addEventListener("click", function() {
         searchInput.value = this.dataset.search;
@@ -940,10 +940,8 @@ document.querySelectorAll(".popular-chip").forEach(button => {
     });
 });
 
-// Retry supplier request
 retryButton.addEventListener("click", loadSupplierServices);
 
-// Load actual supplier catalogue when the page opens.
 loadSupplierServices();
 </script>
 
