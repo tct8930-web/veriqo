@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -232,6 +233,7 @@
       color: var(--text);
       font-size: 13px;
       line-height: 1.6;
+      overflow-wrap: anywhere;
     }
 
     .loading {
@@ -388,6 +390,10 @@
 
   async function loadMyNumbers() {
     try {
+      if (typeof supabaseClient === "undefined") {
+        throw new Error("Supabase client is not available. Please check config.js.");
+      }
+
       const { data: sessionData, error: sessionError } =
         await supabaseClient.auth.getSession();
 
@@ -411,6 +417,7 @@
       if (error) throw error;
 
       numbersLoading.style.display = "none";
+      numbersError.style.display = "none";
 
       const numbers = data || [];
 
@@ -420,6 +427,8 @@
         emptyNumbers.style.display = "block";
         return;
       }
+
+      emptyNumbers.style.display = "none";
 
       numbersList.innerHTML = numbers.map(function(number) {
         const phone = safeText(number.phone_number);
@@ -465,10 +474,14 @@
       console.error("My Numbers error:", error);
 
       numbersLoading.style.display = "none";
+      numberCount.textContent = "—";
 
-      showError(
-        "We couldn't load your numbers. Please refresh the page and try again. If the problem continues, contact support."
-      );
+      const errorMessage =
+        error && error.message
+          ? error.message
+          : "An unknown error occurred while loading your numbers.";
+
+      showError("Unable to load numbers: " + errorMessage);
     }
   }
 
