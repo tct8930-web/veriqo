@@ -298,9 +298,7 @@
 
   <section class="panel">
     <h2>Your saved numbers</h2>
-    <p>
-      Your purchased numbers will appear here.
-    </p>
+    <p>Your purchased numbers will appear here.</p>
 
     <div id="numbersLoading" class="loading">
       Loading your numbers...
@@ -347,8 +345,9 @@
   © 2026 VERIQO. All rights reserved.
 </footer>
 
+<!-- Load Supabase before config.js -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+<script src="./config.js"></script>
 
 <script>
   const numberCount = document.getElementById("numberCount");
@@ -390,8 +389,12 @@
 
   async function loadMyNumbers() {
     try {
+      if (!window.supabase) {
+        throw new Error("Supabase library failed to load. Check your internet connection.");
+      }
+
       if (typeof supabaseClient === "undefined") {
-        throw new Error("Supabase client is not available. Please check config.js.");
+        throw new Error("config.js did not create supabaseClient. Check that config.js exists in the main repository folder.");
       }
 
       const { data: sessionData, error: sessionError } =
@@ -402,7 +405,7 @@
       const session = sessionData.session;
 
       if (!session) {
-        window.location.href = "login.html";
+        window.location.href = "./login.html";
         return;
       }
 
@@ -476,12 +479,12 @@
       numbersLoading.style.display = "none";
       numberCount.textContent = "—";
 
-      const errorMessage =
-        error && error.message
+      showError(
+        "Unable to load numbers: " +
+        (error && error.message
           ? error.message
-          : "An unknown error occurred while loading your numbers.";
-
-      showError("Unable to load numbers: " + errorMessage);
+          : "An unknown error occurred.")
+      );
     }
   }
 
