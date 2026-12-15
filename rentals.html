@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F5F1E8">
+
+<title>Rent a Number | VERIQO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cotton:#F5F1E8;
+    --navy:#243447;
+    --navy-dark:#172535;
+    --gold:#B99A72;
+    --text:#39485A;
+    --muted:#78818B;
+    --border:#E5DED1;
+    --white:#FFFFFF;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    background:var(--cotton);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    min-height:100vh;
+}
+
+header {
+    background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--border);
+    padding:17px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.logo {
+    color:var(--navy);
+    font-size:23px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-decoration:none;
+}
+
+.logo span {
+    color:var(--gold);
+}
+
+.back-link {
+    color:var(--navy);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+}
+
+.container {
+    width:90%;
+    max-width:1100px;
+    margin:38px auto;
+}
+
+.hero {
+    background:
+        radial-gradient(circle at 90% 10%,rgba(185,154,114,.2),transparent 30%),
+        linear-gradient(125deg,var(--navy),var(--navy-dark));
+    color:white;
+    padding:48px 38px;
+    border-radius:23px;
+    margin-bottom:22px;
+}
+
+.eyebrow {
+    color:var(--gold);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:13px;
+}
+
+.hero h1 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(30px,5vw,45px);
+    margin-bottom:13px;
+}
+
+.hero p {
+    color:#D5DCE3;
+    max-width:600px;
+    font-size:14px;
+    line-height:1.9;
+}
+
+.trust-row {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:22px;
+}
+
+.trust-item {
+    border:1px solid rgba(255,255,255,.17);
+    background:rgba(255,255,255,.07);
+    padding:9px 12px;
+    border-radius:30px;
+    color:#F5F1E8;
+    font-size:10px;
+    font-weight:700;
+}
+
+.notice {
+    background:#FFF8EC;
+    border:1px solid #E9D9BC;
+    color:#795F3C;
+    border-radius:13px;
+    padding:15px 18px;
+    font-size:12px;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.section-title {
+    font-family:'Playfair Display',serif;
+    font-size:26px;
+    color:var(--navy);
+    margin-bottom:7px;
+}
+
+.section-description {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+
+.catalogue-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:19px;
+}
+
+.count {
+    background:var(--navy);
+    color:white;
+    padding:10px 15px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:800;
+}
+
+.filters {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:21px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:17px;
+    margin-bottom:27px;
+}
+
+.field label {
+    display:block;
+    font-size:12px;
+    font-weight:800;
+    color:var(--navy);
+    margin-bottom:9px;
+}
+
+.field input,
+.field select {
+    width:100%;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:#FCFBF8;
+    color:var(--navy);
+    outline:none;
+    font-family:inherit;
+    font-size:13px;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color:var(--gold);
+}
+
+.search-field {
+    grid-column:1/-1;
+}
+
+.services {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:17px;
+}
+
+.service-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:21px;
+    min-width:0;
+    transition:.2s;
+}
+
+.service-card:hover {
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(36,52,71,.07);
+    border-color:#D5C4A9;
+}
+
+.card-top {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    margin-bottom:17px;
+}
+
+.service-icon {
+    width:48px;
+    height:48px;
+    flex-shrink:0;
+    background:var(--cotton);
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    font-size:21px;
+}
+
+.service-card h3 {
+    color:var(--navy);
+    font-size:16px;
+}
+
+.category-label {
+    color:var(--muted);
+    font-size:10px;
+    margin-top:4px;
+}
+
+.period-heading {
+    color:var(--navy);
+    font-size:12px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.periods {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:9px;
+}
+
+.period {
+    border:1px solid var(--border);
+    background:#FCFBF8;
+    border-radius:12px;
+    padding:13px;
+}
+
+.period-label {
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    margin-bottom:7px;
+}
+
+.period-price {
+    display:block;
+    color:var(--navy);
+    font-size:16px;
+    font-weight:800;
+}
+
+.coming-soon {
+    display:block;
+    margin-top:7px;
+    color:#8A6D42;
+    font-size:9px;
+    font-weight:800;
+}
+
+.message-panel,
+.empty {
+    display:none;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:15px;
+    text-align:center;
+    padding:37px 20px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    grid-column:1/-1;
+}
+
+.message-panel {
+    margin-bottom:20px;
+}
+
+.message-panel strong {
+    display:block;
+    color:var(--navy);
+    margin-bottom:7px;
+}
+
+.retry-button {
+    margin-top:15px;
+    padding:12px 20px;
+    background:var(--navy);
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-family:inherit;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.retry-button:disabled {
+    opacity:.6;
+    cursor:wait;
+}
+
+.info-panel {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px;
+    margin-top:30px;
+}
+
+.info-panel h3 {
+    color:var(--navy);
+    font-size:14px;
+    margin-bottom:9px;
+}
+
+.info-panel p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.9;
+}
+
+footer {
+    text-align:center;
+    color:var(--muted);
+    font-size:11px;
+    padding:32px 15px;
+}
+
+@media(max-width:700px) {
+    .container {
+        width:92%;
+        margin:25px auto;
+    }
+
+    .hero {
+        padding:32px 22px;
+    }
+
+    .filters,
+    .services {
+        grid-template-columns:1fr;
+    }
+
+    .search-field {
+        grid-column:auto;
+    }
+
+    header {
+        padding:16px 5%;
+    }
+
+    .logo {
+        font-size:21px;
+    }
+}
+
+@media(max-width:380px) {
+    .periods {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">VERI<span>QO</span></a>
+    <a href="dashboard.html" class="back-link">← Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="eyebrow">VERIQO RENTAL MARKETPLACE</div>
+        <h1>Keep your number for longer.</h1>
+        <p>
+            Explore available number rental services and durations.
+            Compare prices in Naira and find a rental period that suits you.
+        </p>
+
+        <div class="trust-row">
+            <span class="trust-item">₦ Naira pricing</span>
+            <span class="trust-item">Multiple durations</span>
+            <span class="trust-item">Live rental catalogue</span>
+        </div>
+    </section>
+
+    <div class="notice">
+        <strong>Important:</strong>
+        This page currently displays rental services and prices only.
+        Rental orders are not enabled yet. Availability, supported countries
+        and final rental conditions must be confirmed before ordering.
+    </div>
+
+    <section>
+        <div class="catalogue-top">
+            <div>
+                <h2 class="section-title">Available rentals</h2>
+                <p class="section-description">
+                    Choose a service to compare its available rental periods.
+                </p>
+            </div>
+
+            <div class="count" id="serviceCount">Loading...</div>
+        </div>
+
+        <div class="filters">
+            <div class="field">
+                <label for="search">Search services</label>
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="Try Telegram or WhatsApp..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="field">
+                <label for="sort">Sort services</label>
+                <select id="sort">
+                    <option value="default">Default order</option>
+                    <option value="az">Name: A to Z</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <div class="message-panel" id="loadingPanel" style="display:block;">
+        <strong>Preparing rental services...</strong>
+        Please wait while VERIQO loads available rental periods and prices.
+    </div>
+
+    <div class="message-panel" id="errorPanel">
+        <strong>We couldn't load rental services.</strong>
+        <span id="errorText">Please try again.</span>
+        <br>
+        <button class="retry-button" id="retryButton" type="button">
+            Try again
+        </button>
+    </div>
+
+    <section>
+        <div class="catalogue-top">
+            <div>
+                <h2 class="section-title">Browse rentals</h2>
+                <p class="section-description" id="resultsText">
+                    Loading rental catalogue...
+                </p>
+            </div>
+        </div>
+
+        <div class="services" id="services">
+            <div class="empty" id="empty">
+                No matching rental services found.
+            </div>
+        </div>
+    </section>
+
+    <section class="info-panel">
+        <h3>Rental information</h3>
+        <p>
+            Rental prices are displayed in Naira and may change with
+            supplier pricing and exchange rates. A listing does not
+            guarantee number availability. Some rental conditions,
+            including cancellation and renewal rules, may apply.
+            VERIQO rental ordering is not yet enabled.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 VERIQO. Your Digital Verification Hub.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<script>
+const servicesElement = document.getElementById("services");
+const searchInput = document.getElementById("search");
+const sortSelect = document.getElementById("sort");
+const serviceCount = document.getElementById("serviceCount");
+const resultsText = document.getElementById("resultsText");
+const loadingPanel = document.getElementById("loadingPanel");
+const errorPanel = document.getElementById("errorPanel");
+const errorText = document.getElementById("errorText");
+const retryButton = document.getElementById("retryButton");
+
+let rentalServices = [];
+
+const nairaFormatter = new Intl.NumberFormat("en-NG", {
+    style: "currency",
+    currency: "NGN",
+    maximumFractionDigits: 0
+});
+
+function getIcon(name) {
+    const icons = {
+        "telegram":"✈️",
+        "whatsapp":"💬",
+        "discord":"🎮",
+        "signal":"🔒",
+        "facebook":"🌐",
+        "instagram":"📸",
+        "tiktok":"🎵",
+        "snapchat":"👻"
+    };
+
+    return icons[String(name).toLowerCase()] || "📱";
+}
+
+function showLoading() {
+    loadingPanel.style.display = "block";
+    errorPanel.style.display = "none";
+    servicesElement.innerHTML = "";
+    serviceCount.textContent = "Loading...";
+    resultsText.textContent = "Preparing rental catalogue...";
+}
+
+function showError(message) {
+    loadingPanel.style.display = "none";
+    errorPanel.style.display = "block";
+    errorText.textContent = message;
+    servicesElement.innerHTML = "";
+    serviceCount.textContent = "Unavailable";
+    resultsText.textContent = "Rental catalogue unavailable";
+}
+
+function renderServices() {
+    const query = searchInput.value.toLowerCase().trim();
+
+    let filtered = rentalServices.filter(service =>
+        String(service.service || "").toLowerCase().includes(query)
+    );
+
+    if (sortSelect.value === "az") {
+        filtered.sort((a, b) =>
+            String(a.service).localeCompare(String(b.service))
+        );
+    }
+
+    servicesElement.innerHTML = "";
+
+    serviceCount.textContent = filtered.length + " services";
+    resultsText.textContent = "Showing " + filtered.length + " rental services";
+
+    if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.style.display = "block";
+        empty.textContent = "No matching rental services found. Try another search.";
+        servicesElement.appendChild(empty);
+        return;
+    }
+
+    filtered.forEach(service => {
+        const card = document.createElement("article");
+        card.className = "service-card";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const icon = document.createElement("div");
+        icon.className = "service-icon";
+        icon.textContent = getIcon(service.service);
+
+        const titleArea = document.createElement("div");
+
+        const title = document.createElement("h3");
+        title.textContent = service.service;
+
+        const label = document.createElement("div");
+        label.className = "category-label";
+        label.textContent = "Number rental";
+
+        titleArea.appendChild(title);
+        titleArea.appendChild(label);
+        top.appendChild(icon);
+        top.appendChild(titleArea);
+
+        const heading = document.createElement("div");
+        heading.className = "period-heading";
+        heading.textContent = "Available rental periods";
+
+        const periods = document.createElement("div");
+        periods.className = "periods";
+
+        service.periods.forEach(period => {
+            const periodCard = document.createElement("div");
+            periodCard.className = "period";
+
+            const periodLabel = document.createElement("span");
+            periodLabel.className = "period-label";
+            periodLabel.textContent = period.label;
+
+            const price = document.createElement("span");
+            price.className = "period-price";
+            price.textContent = nairaFormatter.format(
+                Number(period.customer_price_ngn)
+            );
+
+            const status = document.createElement("span");
+            status.className = "coming-soon";
+            status.textContent = "ORDERING COMING SOON";
+
+            periodCard.appendChild(periodLabel);
+            periodCard.appendChild(price);
+            periodCard.appendChild(status);
+
+            periods.appendChild(periodCard);
+        });
+
+        card.appendChild(top);
+        card.appendChild(heading);
+        card.appendChild(periods);
+
+        servicesElement.appendChild(card);
+    });
+}
+
+async function loadRentalServices() {
+    showLoading();
+
+    retryButton.disabled = true;
+    retryButton.textContent = "Loading...";
+
+    try {
+        if (!window.supabaseClient) {
+            throw new Error("Supabase is not connected. Check config.js.");
+        }
+
+        const { data: sessionData, error: sessionError } =
+            await window.supabaseClient.auth.getSession();
+
+        if (sessionError) {
+            throw new Error("We couldn't verify your login session.");
+        }
+
+        if (!sessionData.session) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        const { data, error } =
+            await window.supabaseClient.functions.invoke(
+                "smsportal-rentals",
+                { body: {} }
+            );
+
+        if (error) {
+            console.error("Rental function error:", error);
+            throw new Error(
+                "We couldn't connect to the rental catalogue. Please try again."
+            );
+        }
+
+        if (!data || data.success !== true) {
+            throw new Error(
+                data && data.error
+                    ? data.error
+                    : "The rental catalogue returned an invalid response."
+            );
+        }
+
+        if (!Array.isArray(data.services)) {
+            throw new Error("The rental service list is invalid.");
+        }
+
+        rentalServices = data.services.filter(service =>
+            service &&
+            typeof service.service === "string" &&
+            Array.isArray(service.periods) &&
+            service.periods.length > 0 &&
+            service.periods.every(period =>
+                period &&
+                typeof period.label === "string" &&
+                Number.isFinite(Number(period.customer_price_ngn)) &&
+                Number(period.customer_price_ngn) > 0
+            )
+        );
+
+        loadingPanel.style.display = "none";
+        errorPanel.style.display = "none";
+
+        renderServices();
+
+        console.log(
+            "VERIQO rental services loaded:",
+            rentalServices.length
+        );
+
+    } catch (error) {
+        console.error("VERIQO rental catalogue error:", error);
+
+        showError(
+            error.message ||
+            "Something went wrong while loading rental services."
+        );
+
+    } finally {
+        retryButton.disabled = false;
+        retryButton.textContent = "Try again";
+    }
+}
+
+searchInput.addEventListener("input", renderServices);
+sortSelect.addEventListener("change", renderServices);
+retryButton.addEventListener("click", loadRentalServices);
+
+loadRentalServices();
+</script>
+
+</body>
+</html>
