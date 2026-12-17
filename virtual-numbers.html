@@ -1,672 +1,805 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#F5F1E8">
-<title>Virtual Numbers | VERIQO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<style>
-    :root {
-        --cotton: #F5F1E8;
-        --navy: #243447;
-        --navy-dark: #172535;
-        --gold: #B99A72;
-        --text: #39485A;
-        --muted: #78818B;
-        --border: #E5DED1;
-        --white: #FFFFFF;
-        --soft-gold: #EDE3D4;
-        --success: #557A64;
-        --shadow: 0 12px 35px rgba(36, 52, 71, 0.08);
-    }
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-    }
-    body {
-        font-family: "DM Sans", sans-serif;
-        background: var(--cotton);
-        color: var(--text);
-        padding-bottom: 90px;
-    }
-    a {
-        color: inherit;
-        text-decoration: none;
-    }
-    button,
-    input,
-    select {
-        font: inherit;
-    }
-    button {
-        cursor: pointer;
-    }
-    .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        background: rgba(245, 241, 232, 0.96);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border);
-    }
-    .topbar-inner {
-        max-width: 1150px;
-        margin: auto;
-        padding: 17px 22px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-    .brand {
-        font-family: "Playfair Display", serif;
-        font-size: 25px;
-        font-weight: 700;
-        letter-spacing: 1px;
-        color: var(--navy);
-    }
-    .brand span {
-        color: var(--gold);
-    }
-    .top-links {
-        display: flex;
-        align-items: center;
-        gap: 22px;
-        font-size: 13px;
-        font-weight: 600;
-    }
-    .top-links a {
-        color: var(--navy);
-    }
-    .profile-link {
-        background: var(--navy);
-        color: white !important;
-        padding: 10px 15px;
-        border-radius: 12px;
-    }
-    .container {
-        max-width: 1150px;
-        margin: auto;
-        padding: 28px 22px;
-    }
-    .welcome {
-        margin-bottom: 24px;
-    }
-    .eyebrow {
-        color: var(--gold);
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        font-weight: 700;
-        margin-bottom: 8px;
-    }
-    h1,
-    h2 {
-        font-family: "Playfair Display", serif;
-        color: var(--navy);
-    }
-    h1 {
-        font-size: clamp(28px, 5vw, 39px);
-        margin-bottom: 9px;
-    }
-    .welcome p {
-        font-size: 14px;
-        color: var(--muted);
-        line-height: 1.7;
-    }
-    .wallet-card {
-        background: linear-gradient(135deg, var(--navy-dark), var(--navy));
-        border-radius: 24px;
-        padding: 25px;
-        color: white;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 20px;
-        box-shadow: var(--shadow);
-        margin-bottom: 30px;
-        overflow: hidden;
-        position: relative;
-    }
-    .wallet-card::after {
-        content: "";
-        position: absolute;
-        width: 180px;
-        height: 180px;
-        border: 1px solid rgba(185, 154, 114, 0.22);
-        border-radius: 50%;
-        right: -50px;
-        top: -70px;
-    }
-    .wallet-label {
-        font-size: 12px;
-        color: #D5D9DE;
-        margin-bottom: 10px;
-    }
-    .wallet-balance {
-        font-size: 32px;
-        font-weight: 700;
-        letter-spacing: -1px;
-    }
-    .wallet-sub {
-        font-size: 12px;
-        color: #C3CBD4;
-        margin-top: 8px;
-    }
-    .wallet-action {
-        background: var(--gold);
-        color: var(--navy-dark);
-        padding: 12px 18px;
-        border-radius: 12px;
-        font-size: 13px;
-        font-weight: 700;
-        border: none;
-        white-space: nowrap;
-        z-index: 1;
-    }
-    .section {
-        margin-bottom: 32px;
-    }
-    .section-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 17px;
-    }
-    .section-heading h2 {
-        font-size: 23px;
-    }
-    .section-heading p {
-        font-size: 12px;
-        color: var(--muted);
-        margin-top: 5px;
-    }
-    .category-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 15px;
-    }
-    .category-card {
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-radius: 19px;
-        padding: 20px;
-        transition: 0.2s;
-    }
-    .category-card:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--shadow);
-    }
-    .category-icon {
-        width: 45px;
-        height: 45px;
-        border-radius: 14px;
-        background: var(--soft-gold);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 22px;
-        margin-bottom: 14px;
-    }
-    .category-card h3 {
-        color: var(--navy);
-        font-size: 15px;
-        margin-bottom: 7px;
-    }
-    .category-card p {
-        font-size: 12px;
-        color: var(--muted);
-        line-height: 1.6;
-    }
-    .coming-soon {
-        display: inline-block;
-        font-size: 10px;
-        font-weight: 700;
-        color: var(--gold);
-        background: var(--soft-gold);
-        padding: 5px 8px;
-        border-radius: 7px;
-        margin-top: 10px;
-    }
-    .catalogue-box {
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-radius: 22px;
-        padding: 22px;
-    }
-    .catalogue-top {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-bottom: 20px;
-    }
-    .search-box {
-        flex: 1;
-        min-width: 200px;
-        position: relative;
-    }
-    .search-box input {
-        width: 100%;
-        border: 1px solid var(--border);
-        background: var(--cotton);
-        border-radius: 13px;
-        padding: 13px 15px;
-        outline: none;
-        color: var(--navy);
-    }
-    .search-box input:focus {
-        border-color: var(--gold);
-    }
-    .filter-select {
-        border: 1px solid var(--border);
-        background: var(--cotton);
-        color: var(--navy);
-        border-radius: 13px;
-        padding: 13px 15px;
-        min-width: 150px;
-        outline: none;
-    }
-    .country-title {
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--navy);
-        margin-bottom: 12px;
-    }
-    .country-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 9px;
-        margin-bottom: 22px;
-    }
-    .country-chip {
-        background: var(--cotton);
-        border: 1px solid var(--border);
-        color: var(--text);
-        border-radius: 30px;
-        padding: 9px 14px;
-        font-size: 12px;
-        font-weight: 600;
-    }
-    .country-chip.active {
-        background: var(--navy);
-        color: white;
-        border-color: var(--navy);
-    }
-    .services-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 13px;
-    }
-    .service-card {
-        border: 1px solid var(--border);
-        background: var(--white);
-        border-radius: 17px;
-        padding: 17px;
-        display: flex;
-        flex-direction: column;
-        min-height: 175px;
-    }
-    .service-top {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        margin-bottom: 14px;
-    }
-    .service-icon {
-        width: 39px;
-        height: 39px;
-        border-radius: 12px;
-        background: var(--soft-gold);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 18px;
-        flex-shrink: 0;
-    }
-    .service-name {
-        font-size: 14px;
-        font-weight: 700;
-        color: var(--navy);
-        line-height: 1.4;
-        word-break: break-word;
-    }
-    .service-meta {
-        font-size: 11px;
-        color: var(--muted);
-        margin-top: 5px;
-    }
-    .service-bottom {
-        margin-top: auto;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-    }
-    .service-price {
-        color: var(--navy);
-        font-size: 16px;
-        font-weight: 700;
-    }
-    .service-price small {
-        display: block;
-        color: var(--muted);
-        font-size: 10px;
-        font-weight: 400;
-        margin-top: 3px;
-    }
-    .select-service {
-        background: var(--navy);
-        color: white;
-        border: none;
-        border-radius: 10px;
-        padding: 10px 12px;
-        font-size: 11px;
-        font-weight: 700;
-    }
-    .select-service:hover {
-        background: var(--navy-dark);
-    }
-    .notice {
-        margin-top: 20px;
-        background: var(--soft-gold);
-        border: 1px solid #DCCBB3;
-        border-radius: 14px;
-        padding: 14px 16px;
-        font-size: 12px;
-        color: var(--navy);
-        line-height: 1.7;
-    }
-    .notice strong {
-        display: block;
-        margin-bottom: 4px;
-    }
-    .empty-state {
-        text-align: center;
-        padding: 35px 15px;
-        color: var(--muted);
-        border: 1px dashed var(--border);
-        border-radius: 16px;
-        background: var(--cotton);
-        font-size: 13px;
-        line-height: 1.7;
-    }
-    .empty-icon {
-        font-size: 30px;
-        margin-bottom: 10px;
-    }
-    .loading {
-        text-align: center;
-        padding: 30px 15px;
-        color: var(--muted);
-        font-size: 13px;
-    }
-    .error-message {
-        background: #F8E8E4;
-        border: 1px solid #E6C8BF;
-        color: #80493B;
-        padding: 15px;
-        border-radius: 13px;
-        font-size: 13px;
-        line-height: 1.6;
-    }
-    .active-number-card {
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-radius: 17px;
-        padding: 18px;
-        margin-bottom: 12px;
-    }
-    .footer {
-        text-align: center;
-        color: var(--muted);
-        font-size: 11px;
-        padding: 20px 15px;
-    }
-    .bottom-nav {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 100;
-        background: rgba(255, 255, 255, 0.97);
-        backdrop-filter: blur(12px);
-        border-top: 1px solid var(--border);
-        display: flex;
-        justify-content: space-around;
-        padding: 11px 6px calc(11px + env(safe-area-inset-bottom));
-    }
-    .nav-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 5px;
-        color: var(--muted);
-        font-size: 10px;
-        font-weight: 600;
-        min-width: 55px;
-    }
-    .nav-item span:first-child {
-        font-size: 19px;
-    }
-    .nav-item.active {
-        color: var(--navy);
-    }
-    @media (max-width: 800px) {
-        .services-grid {
-            grid-template-columns: repeat(2, 1fr);
+    <title>Virtual Numbers | VERIQO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+
+    <style>
+        :root {
+            --cotton: #F5F1E8;
+            --navy: #243447;
+            --navy-dark: #172535;
+            --gold: #B99A72;
+            --text: #39485A;
+            --muted: #78818B;
+            --border: #E5DED1;
+            --white: #FFFFFF;
+            --soft-gold: #EDE3D4;
+            --success: #557A64;
+            --shadow: 0 12px 35px rgba(36, 52, 71, 0.08);
         }
-        .category-grid {
-            grid-template-columns: repeat(3, 1fr);
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-    }
-    @media (max-width: 560px) {
-        .container {
-            padding: 22px 15px;
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--cotton);
+            color: var(--text);
+            padding-bottom: 90px;
         }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(245, 241, 232, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
         .topbar-inner {
-            padding: 14px 16px;
+            max-width: 1150px;
+            margin: auto;
+            padding: 17px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
+
         .brand {
-            font-size: 22px;
+            font-family: "Playfair Display", serif;
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--navy);
         }
+
+        .brand span {
+            color: var(--gold);
+        }
+
         .top-links {
-            gap: 12px;
-            font-size: 11px;
-        }
-        .profile-link {
-            padding: 9px 11px;
-        }
-        .wallet-card {
-            padding: 21px;
-            border-radius: 20px;
-        }
-        .wallet-balance {
-            font-size: 27px;
-        }
-        .wallet-action {
-            padding: 11px 13px;
-            font-size: 11px;
-        }
-        .category-grid {
-            grid-template-columns: 1fr;
-        }
-        .category-card {
             display: flex;
             align-items: center;
-            gap: 15px;
-            padding: 15px;
+            gap: 22px;
+            font-size: 13px;
+            font-weight: 600;
         }
+
+        .top-links a {
+            color: var(--navy);
+        }
+
+        .profile-link {
+            background: var(--navy);
+            color: white !important;
+            padding: 10px 15px;
+            border-radius: 12px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 28px 22px;
+        }
+
+        .welcome {
+            margin-bottom: 24px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        h1,
+        h2 {
+            font-family: "Playfair Display", serif;
+            color: var(--navy);
+        }
+
+        h1 {
+            font-size: clamp(28px, 5vw, 39px);
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .wallet-card {
+            background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+            border-radius: 24px;
+            padding: 25px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .wallet-card::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 1px solid rgba(185, 154, 114, 0.22);
+            border-radius: 50%;
+            right: -50px;
+            top: -70px;
+        }
+
+        .wallet-label {
+            font-size: 12px;
+            color: #D5D9DE;
+            margin-bottom: 10px;
+        }
+
+        .wallet-balance {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .wallet-sub {
+            font-size: 12px;
+            color: #C3CBD4;
+            margin-top: 8px;
+        }
+
+        .wallet-action {
+            background: var(--gold);
+            color: var(--navy-dark);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            border: none;
+            white-space: nowrap;
+            z-index: 1;
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            font-size: 23px;
+        }
+
+        .section-heading p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .category-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            padding: 20px;
+            transition: 0.2s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
         .category-icon {
-            margin: 0;
+            width: 45px;
+            height: 45px;
+            border-radius: 14px;
+            background: var(--soft-gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+
+        .category-card h3 {
+            color: var(--navy);
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .category-card p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--gold);
+            background: var(--soft-gold);
+            padding: 5px 8px;
+            border-radius: 7px;
+            margin-top: 10px;
+        }
+
+        .catalogue-box {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 22px;
+        }
+
+        .catalogue-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: 1px solid var(--border);
+            background: var(--cotton);
+            border-radius: 13px;
+            padding: 13px 15px;
+            outline: none;
+            color: var(--navy);
+        }
+
+        .search-box input:focus {
+            border-color: var(--gold);
+        }
+
+        .filter-select {
+            border: 1px solid var(--border);
+            background: var(--cotton);
+            color: var(--navy);
+            border-radius: 13px;
+            padding: 13px 15px;
+            min-width: 150px;
+            outline: none;
+        }
+
+        .country-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .country-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 22px;
+        }
+
+        .country-chip {
+            background: var(--cotton);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 30px;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .country-chip.active {
+            background: var(--navy);
+            color: white;
+            border-color: var(--navy);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 13px;
+        }
+
+        .service-card {
+            border: 1px solid var(--border);
+            background: var(--white);
+            border-radius: 17px;
+            padding: 17px;
+            display: flex;
+            flex-direction: column;
+            min-height: 175px;
+        }
+
+        .service-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .service-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+            background: var(--soft-gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
             flex-shrink: 0;
         }
-        .category-card h3 {
-            margin-bottom: 5px;
+
+        .service-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.4;
+            word-break: break-word;
         }
-        .catalogue-box {
+
+        .service-meta {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .service-bottom {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-price {
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .service-price small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 400;
+            margin-top: 3px;
+        }
+
+        .select-service {
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .select-service:hover {
+            background: var(--navy-dark);
+        }
+
+        .notice {
+            margin-top: 20px;
+            background: var(--soft-gold);
+            border: 1px solid #DCCBB3;
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 12px;
+            color: var(--navy);
+            line-height: 1.7;
+        }
+
+        .notice strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: var(--muted);
+            border: 1px dashed var(--border);
+            border-radius: 16px;
+            background: var(--cotton);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .empty-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px 15px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .error-message {
+            background: #F8E8E4;
+            border: 1px solid #E6C8BF;
+            color: #80493B;
             padding: 15px;
+            border-radius: 13px;
+            font-size: 13px;
+            line-height: 1.6;
         }
-        .services-grid {
-            grid-template-columns: 1fr;
+
+        .active-number-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 18px;
+            margin-bottom: 12px;
         }
-        .service-card {
-            min-height: 150px;
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 20px 15px;
         }
-        .filter-select {
-            width: 100%;
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 11px 6px calc(11px + env(safe-area-inset-bottom));
         }
-        .section-heading h2 {
-            font-size: 21px;
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
+            min-width: 55px;
         }
-    }
-</style>
+
+        .nav-item span:first-child {
+            font-size: 19px;
+        }
+
+        .nav-item.active {
+            color: var(--navy);
+        }
+
+        @media (max-width: 800px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .container {
+                padding: 22px 15px;
+            }
+
+            .topbar-inner {
+                padding: 14px 16px;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+
+            .top-links {
+                gap: 12px;
+                font-size: 11px;
+            }
+
+            .profile-link {
+                padding: 9px 11px;
+            }
+
+            .wallet-card {
+                padding: 21px;
+                border-radius: 20px;
+            }
+
+            .wallet-balance {
+                font-size: 27px;
+            }
+
+            .wallet-action {
+                padding: 11px 13px;
+                font-size: 11px;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-card {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .category-icon {
+                margin: 0;
+                flex-shrink: 0;
+            }
+
+            .category-card h3 {
+                margin-bottom: 5px;
+            }
+
+            .catalogue-box {
+                padding: 15px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card {
+                min-height: 150px;
+            }
+
+            .filter-select {
+                width: 100%;
+            }
+
+            .section-heading h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
 <header class="topbar">
     <div class="topbar-inner">
         <a href="dashboard.html" class="brand">VERI<span>QO</span></a>
-    <nav class="top-links">
-        <a href="dashboard.html">Dashboard</a>
-        <a href="profile.html" class="profile-link">My Account</a>
-    </nav>
-</div>
+
+        <nav class="top-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html" class="profile-link">My Account</a>
+        </nav>
+    </div>
 </header>
+
 <main class="container">
-<section class="welcome">
-    <div class="eyebrow">Digital Verification Hub</div>
-    <h1>Virtual Numbers</h1>
-    <p>Get numbers for online verification and manage your verification services in one place.</p>
-</section>
-<section class="wallet-card">
-    <div>
-        <div class="wallet-label">Available Wallet Balance</div>
-        <div class="wallet-balance" id="walletBalance">₦0.00</div>
-        <div class="wallet-sub">Your VERIQO wallet</div>
-    </div>
-    <a href="recharge.html" class="wallet-action">＋ Add Funds</a>
-</section>
-<section class="section">
-    <div class="section-heading">
+
+    <section class="welcome">
+        <div class="eyebrow">Digital Verification Hub</div>
+        <h1>Virtual Numbers</h1>
+        <p>Get numbers for online verification and manage your verification services in one place.</p>
+    </section>
+
+    <section class="wallet-card">
         <div>
-            <h2>Explore Services</h2>
-            <p>Choose the verification service you need.</p>
+            <div class="wallet-label">Available Wallet Balance</div>
+            <div class="wallet-balance" id="walletBalance">₦0.00</div>
+            <div class="wallet-sub">Your VERIQO wallet</div>
         </div>
-    </div>
-    <div class="category-grid">
-        <div class="category-card">
-            <div class="category-icon">✉️</div>
+
+        <a href="recharge.html" class="wallet-action">＋ Add Funds</a>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
             <div>
-                <h3>SMS Verification</h3>
-                <p>Browse available services for SMS verification.</p>
+                <h2>Explore Services</h2>
+                <p>Choose the verification service you need.</p>
             </div>
         </div>
-        <div class="category-card">
-            <div class="category-icon">📱</div>
+
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="category-icon">✉️</div>
+                <div>
+                    <h3>SMS Verification</h3>
+                    <p>Browse available services for SMS verification.</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📱</div>
+                <div>
+                    <h3>Rental Numbers</h3>
+                    <p>Longer-term number services.</p>
+                    <span class="coming-soon">COMING SOON</span>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🌍</div>
+                <div>
+                    <h3>International</h3>
+                    <p>Explore supported countries and services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
             <div>
-                <h3>Rental Numbers</h3>
-                <p>Longer-term number services.</p>
-                <span class="coming-soon">COMING SOON</span>
+                <h2>Available Numbers</h2>
+                <p>Browse the current supplier catalogue.</p>
             </div>
         </div>
-        <div class="category-card">
-            <div class="category-icon">🌍</div>
+
+        <div class="catalogue-box">
+            <div class="catalogue-top">
+                <div class="search-box">
+                    <input
+                        type="search"
+                        id="serviceSearch"
+                        placeholder="Search services..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <select id="categoryFilter" class="filter-select">
+                    <option value="all">All Services</option>
+                </select>
+            </div>
+
+            <div class="country-title">Choose a country</div>
+
+            <div class="country-list" id="countryList">
+                <button class="country-chip active" data-country="all">
+                    All Countries
+                </button>
+            </div>
+
+            <div id="servicesContainer">
+                <div class="loading">Loading available services...</div>
+            </div>
+
+            <div class="notice">
+                <strong>Catalogue Preview</strong>
+                Services and prices shown here are loaded from our supplier catalogue.
+                Number ordering is not enabled yet. Selecting a service will not deduct
+                money from your wallet or place an order.
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
             <div>
-                <h3>International</h3>
-                <p>Explore supported countries and services.</p>
+                <h2>Active Numbers</h2>
+                <p>Your current verification sessions.</p>
             </div>
         </div>
-    </div>
-</section>
-<section class="section">
-    <div class="section-heading">
-        <div>
-            <h2>Available Numbers</h2>
-            <p>Browse the current supplier catalogue.</p>
+
+        <div class="empty-state">
+            <div class="empty-icon">📲</div>
+            <strong>No active numbers yet</strong>
+            <p>Your active verification numbers will appear here when number ordering is available.</p>
         </div>
-    </div>
-    <div class="catalogue-box">
-        <div class="catalogue-top">
-            <div class="search-box">
-                <input
-                    type="search"
-                    id="serviceSearch"
-                    placeholder="Search services..."
-                    autocomplete="off"
-                >
-            </div>
-            <select id="categoryFilter" class="filter-select">
-                <option value="all">All Services</option>
-            </select>
-        </div>
-        <div class="country-title">Choose a country</div>
-        <div class="country-list" id="countryList">
-            <button class="country-chip active" data-country="all">All Countries</button>
-        </div>
-        <div id="servicesContainer">
-            <div class="loading">Loading available services...</div>
-        </div>
-        <div class="notice">
-            <strong>Catalogue Preview</strong>
-            Services and prices shown here are loaded from our supplier catalogue.
-            Number ordering is not enabled yet. Selecting a service will not deduct
-            money from your wallet or place an order.
-        </div>
-    </div>
-</section>
-<section class="section">
-    <div class="section-heading">
-        <div>
-            <h2>Active Numbers</h2>
-            <p>Your current verification sessions.</p>
-        </div>
-    </div>
-    <div class="empty-state">
-        <div class="empty-icon">📲</div>
-        <strong>No active numbers yet</strong>
-        <p>Your active verification numbers will appear here when number ordering is available.</p>
-    </div>
-</section>
+    </section>
+
 </main>
+
 <footer class="footer">
     © 2026 VERIQO. Your Digital Verification Hub.
 </footer>
+
 <nav class="bottom-nav">
     <a href="dashboard.html" class="nav-item">
         <span>⌂</span>
         <span>Home</span>
     </a>
-<a href="virtual-numbers.html" class="nav-item active">
-    <span>▣</span>
-    <span>Numbers</span>
-</a>
-<a href="transactions.html" class="nav-item">
-    <span>↻</span>
-    <span>Logs</span>
-</a>
-<a href="recharge.html" class="nav-item">
-    <span>＋</span>
-    <span>Recharge</span>
-</a>
-<a href="profile.html" class="nav-item">
-    <span>♙</span>
-    <span>Profile</span>
-</a>
+
+    <a href="virtual-numbers.html" class="nav-item active">
+        <span>▣</span>
+        <span>Numbers</span>
+    </a>
+
+    <a href="transactions.html" class="nav-item">
+        <span>↻</span>
+        <span>Logs</span>
+    </a>
+
+    <a href="recharge.html" class="nav-item">
+        <span>＋</span>
+        <span>Recharge</span>
+    </a>
+
+    <a href="profile.html" class="nav-item">
+        <span>♙</span>
+        <span>Profile</span>
+    </a>
 </nav>
+
 <script>
     const supabaseClient = window.supabaseClient;
+
     let allServices = [];
     let selectedCountry = "all";
-    const walletBalanceElement = document.getElementById("walletBalance");
-    const servicesContainer = document.getElementById("servicesContainer");
-    const countryList = document.getElementById("countryList");
-    const serviceSearch = document.getElementById("serviceSearch");
-    const categoryFilter = document.getElementById("categoryFilter");
+
+    const walletBalanceElement =
+        document.getElementById("walletBalance");
+
+    const servicesContainer =
+        document.getElementById("servicesContainer");
+
+    const countryList =
+        document.getElementById("countryList");
+
+    const serviceSearch =
+        document.getElementById("serviceSearch");
+
+    const categoryFilter =
+        document.getElementById("categoryFilter");
+
     function formatNaira(amount) {
         return new Intl.NumberFormat("en-NG", {
             style: "currency",
@@ -674,34 +807,47 @@
             minimumFractionDigits: 2
         }).format(amount);
     }
+
     async function checkUserAndLoadWallet() {
         if (!supabaseClient) {
             console.error("Supabase client is not configured.");
             return;
         }
-        const { data, error } = await supabaseClient.auth.getSession();
+
+        const { data, error } =
+            await supabaseClient.auth.getSession();
+
         if (error || !data.session) {
             window.location.href = "login.html";
             return;
         }
+
         const userId = data.session.user.id;
-        const { data: wallet, error: walletError } = await supabaseClient
-            .from("wallets")
-            .select("balance_kobc, currency")
-            .eq("user_id", userId)
-            .maybeSingle();
+
+        const { data: wallet, error: walletError } =
+            await supabaseClient
+                .from("wallets")
+                .select("balance_kobo, currency")
+                .eq("user_id", userId)
+                .maybeSingle();
+
         if (walletError) {
             console.error("Wallet loading error:", walletError);
             walletBalanceElement.textContent = "₦0.00";
             return;
         }
+
         if (wallet) {
-            const balanceNaira = Number(wallet.balance_kobc || 0) / 100;
-            walletBalanceElement.textContent = formatNaira(balanceNaira);
+            const balanceNaira =
+                Number(wallet.balance_kobo || 0) / 100;
+
+            walletBalanceElement.textContent =
+                formatNaira(balanceNaira);
         } else {
             walletBalanceElement.textContent = "₦0.00";
         }
     }
+
     function getServiceName(service) {
         return service.name ||
             service.service_name ||
@@ -709,25 +855,30 @@
             service.title ||
             "Verification Service";
     }
+
     function getServiceCountry(service) {
         return service.country_name ||
             service.country ||
             service.country_code ||
             "International";
     }
+
     function getServiceCategory(service) {
         return service.category ||
             service.type ||
             "SMS Verification";
     }
+
     function getServicePrice(service) {
         const price = service.customer_price_ngn ??
             service.price_ngn ??
             service.price ??
             service.cost ??
             0;
+
         return Number(price) || 0;
     }
+
     function getCountryCode(service) {
         return String(
             service.country_code ||
@@ -736,8 +887,10 @@
             "unknown"
         );
     }
+
     function getServiceIcon(name) {
         const lower = String(name).toLowerCase();
+
         if (lower.includes("whatsapp")) return "💬";
         if (lower.includes("telegram")) return "✈️";
         if (lower.includes("google") || lower.includes("gmail")) return "🔎";
@@ -748,77 +901,115 @@
         if (lower.includes("tiktok")) return "🎵";
         if (lower.includes("twitter") || lower.includes("x.com")) return "𝕏";
         if (lower.includes("microsoft")) return "🪟";
+
         return "📱";
     }
+
     function renderCountries() {
         const countryMap = new Map();
+
         allServices.forEach(service => {
             const country = getServiceCountry(service);
             const code = getCountryCode(service);
+
             if (!countryMap.has(code)) {
                 countryMap.set(code, country);
             }
         });
+
         countryList.innerHTML = "";
+
         const allButton = document.createElement("button");
         allButton.className = "country-chip active";
         allButton.textContent = "All Countries";
         allButton.dataset.country = "all";
-        allButton.addEventListener("click", () => chooseCountry("all"));
+
+        allButton.addEventListener(
+            "click",
+            () => chooseCountry("all")
+        );
+
         countryList.appendChild(allButton);
+
         Array.from(countryMap.entries())
             .sort((a, b) => String(a[1]).localeCompare(String(b[1])))
             .forEach(([code, name]) => {
                 const button = document.createElement("button");
+
                 button.className = "country-chip";
                 button.textContent = name;
                 button.dataset.country = code;
-                button.addEventListener("click", () => chooseCountry(code));
+
+                button.addEventListener(
+                    "click",
+                    () => chooseCountry(code)
+                );
+
                 countryList.appendChild(button);
             });
     }
+
     function chooseCountry(country) {
         selectedCountry = country;
+
         document.querySelectorAll(".country-chip").forEach(button => {
             button.classList.toggle(
                 "active",
                 button.dataset.country === country
             );
         });
+
         renderServices();
     }
+
     function renderCategories() {
         const categories = [...new Set(
             allServices.map(service => getServiceCategory(service))
         )].filter(Boolean);
-        categoryFilter.innerHTML = '<option value="all">All Services</option>';
+
+        categoryFilter.innerHTML =
+            '<option value="all">All Services</option>';
+
         categories.sort().forEach(category => {
             const option = document.createElement("option");
+
             option.value = category;
             option.textContent = category;
+
             categoryFilter.appendChild(option);
         });
     }
+
     function renderServices() {
-        const searchTerm = serviceSearch.value.toLowerCase().trim();
+        const searchTerm =
+            serviceSearch.value.toLowerCase().trim();
+
         const category = categoryFilter.value;
+
         let filteredServices = allServices.filter(service => {
             const name = getServiceName(service).toLowerCase();
             const country = getServiceCountry(service).toLowerCase();
             const serviceCategory = getServiceCategory(service);
             const countryCode = getCountryCode(service);
+
             const matchesSearch =
                 name.includes(searchTerm) ||
                 country.includes(searchTerm) ||
                 serviceCategory.toLowerCase().includes(searchTerm);
+
             const matchesCountry =
                 selectedCountry === "all" ||
                 countryCode === selectedCountry;
+
             const matchesCategory =
                 category === "all" ||
                 serviceCategory === category;
-            return matchesSearch && matchesCountry && matchesCategory;
+
+            return matchesSearch &&
+                matchesCountry &&
+                matchesCategory;
         });
+
         if (filteredServices.length === 0) {
             servicesContainer.innerHTML = `
                 <div class="empty-state">
@@ -827,17 +1018,22 @@
                     <p>Try another search or choose a different country.</p>
                 </div>
             `;
+
             return;
         }
+
         const grid = document.createElement("div");
         grid.className = "services-grid";
+
         filteredServices.forEach(service => {
             const name = getServiceName(service);
             const country = getServiceCountry(service);
             const category = getServiceCategory(service);
             const price = getServicePrice(service);
+
             const card = document.createElement("div");
             card.className = "service-card";
+
             card.innerHTML = `
                 <div class="service-top">
                     <div class="service-icon">${getServiceIcon(name)}</div>
@@ -846,46 +1042,62 @@
                         <div class="service-meta"></div>
                     </div>
                 </div>
+
                 <div class="service-bottom">
                     <div class="service-price">
                         ${formatNaira(price)}
                         <small>Per number</small>
                     </div>
+
                     <button class="select-service" type="button">
                         Select
                     </button>
                 </div>
             `;
+
             card.querySelector(".service-name").textContent = name;
+
             card.querySelector(".service-meta").textContent =
                 country + " · " + category;
-            card.querySelector(".select-service").addEventListener("click", () => {
-                alert(
-                    "Number ordering is not enabled yet.\n\n" +
-                    "This service is currently available for catalogue preview only. " +
-                    "Your wallet has not been charged."
-                );
-            });
+
+            card.querySelector(".select-service").addEventListener(
+                "click",
+                () => {
+                    alert(
+                        "Number ordering is not enabled yet.\n\n" +
+                        "This service is currently available for catalogue preview only. " +
+                        "Your wallet has not been charged."
+                    );
+                }
+            );
+
             grid.appendChild(card);
         });
+
         servicesContainer.innerHTML = "";
         servicesContainer.appendChild(grid);
     }
+
     async function loadServices() {
         servicesContainer.innerHTML = `
             <div class="loading">Loading available services...</div>
         `;
+
         try {
-            const { data, error } = await supabaseClient.functions.invoke(
-                "smsportal-services",
-                {
-                    body: {}
-                }
-            );
+            const { data, error } =
+                await supabaseClient.functions.invoke(
+                    "smsportal-services",
+                    {
+                        body: {}
+                    }
+                );
+
             if (error) {
                 throw error;
             }
+
             let services = [];
+
             if (Array.isArray(data)) {
                 services = data;
             } else if (Array.isArray(data.services)) {
@@ -895,7 +1107,9 @@
             } else if (Array.isArray(data.items)) {
                 services = data.items;
             }
+
             allServices = services;
+
             if (allServices.length === 0) {
                 servicesContainer.innerHTML = `
                     <div class="empty-state">
@@ -904,13 +1118,17 @@
                         <p>Please check again later.</p>
                     </div>
                 `;
+
                 return;
             }
+
             renderCountries();
             renderCategories();
             renderServices();
+
         } catch (error) {
             console.error("Services loading error:", error);
+
             servicesContainer.innerHTML = `
                 <div class="error-message">
                     <strong>Unable to load services.</strong>
@@ -919,13 +1137,17 @@
             `;
         }
     }
+
     serviceSearch.addEventListener("input", renderServices);
     categoryFilter.addEventListener("change", renderServices);
+
     async function initializePage() {
         await checkUserAndLoadWallet();
         await loadServices();
     }
+
     initializePage();
 </script>
+
 </body>
 </html>
