@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F5F1E8">
+    <title>Recharge Wallet | VERIQO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+
+    <style>
+        :root {
+            --cotton: #F5F1E8;
+            --navy: #243447;
+            --navy-dark: #172535;
+            --gold: #B99A72;
+            --text: #39485A;
+            --muted: #78818B;
+            --border: #E5DED1;
+            --white: #FFFFFF;
+            --soft-gold: #EDE3D4;
+            --shadow: 0 12px 35px rgba(36,52,71,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--cotton);
+            color: var(--text);
+            padding-bottom: 90px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .topbar {
+            background: rgba(245,241,232,0.97);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .topbar-inner {
+            max-width: 1100px;
+            margin: auto;
+            padding: 17px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: "Playfair Display", serif;
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--navy);
+        }
+
+        .brand span {
+            color: var(--gold);
+        }
+
+        .top-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .account-link {
+            background: var(--navy);
+            color: white;
+            padding: 11px 15px;
+            border-radius: 12px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        h1, h2 {
+            font-family: "Playfair Display", serif;
+            color: var(--navy);
+        }
+
+        h1 {
+            font-size: clamp(29px, 5vw, 40px);
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .wallet-card {
+            background: linear-gradient(135deg,var(--navy-dark),var(--navy));
+            color: white;
+            padding: 27px;
+            border-radius: 23px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .wallet-label {
+            color: #D5D9DE;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .wallet-balance {
+            font-size: 34px;
+            font-weight: 700;
+        }
+
+        .wallet-note {
+            color: #C3CBD4;
+            font-size: 12px;
+            margin-top: 9px;
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .panel h2 {
+            font-size: 24px;
+            margin-bottom: 9px;
+        }
+
+        .panel-description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .notice {
+            background: var(--soft-gold);
+            border: 1px solid #DCCBB3;
+            border-radius: 14px;
+            padding: 16px;
+            color: var(--navy);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .notice strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .amount-label {
+            display: block;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .amount-input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: var(--cotton);
+            color: var(--navy);
+            outline: none;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .amount-input:focus {
+            border-color: var(--gold);
+        }
+
+        .amount-options {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .amount-option {
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 12px 5px;
+            background: var(--cotton);
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .amount-option.active {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: white;
+        }
+
+        .payment-button {
+            width: 100%;
+            border: none;
+            border-radius: 13px;
+            padding: 16px;
+            background: var(--gold);
+            color: var(--navy-dark);
+            font-weight: 700;
+            font-size: 14px;
+            opacity: 0.8;
+            cursor: not-allowed;
+        }
+
+        .payment-status {
+            display: none;
+            margin-top: 15px;
+            padding: 13px;
+            border-radius: 12px;
+            background: var(--soft-gold);
+            color: var(--navy);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 20px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            background: rgba(255,255,255,0.97);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 11px 5px calc(11px + env(safe-area-inset-bottom));
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
+            min-width: 55px;
+        }
+
+        .nav-item span:first-child {
+            font-size: 19px;
+        }
+
+        .nav-item.active {
+            color: var(--navy);
+        }
+
+        @media(max-width:560px) {
+            .container {
+                padding: 23px 15px;
+            }
+
+            .panel {
+                padding: 19px;
+            }
+
+            .wallet-card {
+                padding: 23px;
+            }
+
+            .wallet-balance {
+                font-size: 29px;
+            }
+
+            .topbar-inner {
+                padding: 14px 15px;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+
+            .amount-options {
+                gap: 7px;
+            }
+
+            .amount-option {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="dashboard.html" class="brand">VERI<span>QO</span></a>
+
+        <nav class="top-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html" class="account-link">My Account</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <div class="eyebrow">VERIQO Wallet</div>
+        <h1>Recharge Wallet</h1>
+        <p>Manage your wallet and prepare to fund your verification services.</p>
+    </section>
+
+    <section class="wallet-card">
+        <div class="wallet-label">Your Available Wallet Balance</div>
+        <div class="wallet-balance" id="walletBalance">₦0.00</div>
+        <div class="wallet-note">Balance displayed in Nigerian naira.</div>
+    </section>
+
+    <section class="panel">
+        <h2>Fund Your Wallet</h2>
+
+        <p class="panel-description">
+            Choose an amount to see the planned recharge process.
+        </p>
+
+        <div class="notice">
+            <strong>Payments are currently under testing.</strong>
+            VERIQO is not yet accepting wallet deposits. Do not send money
+            or make a payment through this page. Deposits will only become
+            spendable after secure payment verification and wallet crediting
+            have been completed.
+        </div>
+
+        <label class="amount-label" for="amount">Recharge Amount (₦)</label>
+
+        <input
+            class="amount-input"
+            type="number"
+            id="amount"
+            placeholder="Enter amount"
+            min="100"
+            step="1"
+            inputmode="decimal"
+        >
+
+        <div class="amount-options">
+            <button class="amount-option" type="button" data-amount="1000">₦1,000</button>
+            <button class="amount-option" type="button" data-amount="2000">₦2,000</button>
+            <button class="amount-option" type="button" data-amount="5000">₦5,000</button>
+        </div>
+
+        <button class="payment-button" type="button" id="paymentButton" disabled>
+            Payments Coming Soon
+        </button>
+
+        <div class="payment-status" id="paymentStatus"></div>
+
+        <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 VERIQO. Your Digital Verification Hub.
+</footer>
+
+<nav class="bottom-nav">
+    <a href="dashboard.html" class="nav-item">
+        <span>⌂</span>
+        <span>Home</span>
+    </a>
+
+    <a href="virtual-numbers.html" class="nav-item">
+        <span>▣</span>
+        <span>Numbers</span>
+    </a>
+
+    <a href="transactions.html" class="nav-item">
+        <span>↻</span>
+        <span>Logs</span>
+    </a>
+
+    <a href="recharge.html" class="nav-item active">
+        <span>＋</span>
+        <span>Recharge</span>
+    </a>
+
+    <a href="profile.html" class="nav-item">
+        <span>♙</span>
+        <span>Profile</span>
+    </a>
+</nav>
+
+<script>
+    const supabaseClient = window.supabaseClient;
+
+    const walletBalanceElement = document.getElementById("walletBalance");
+    const amountInput = document.getElementById("amount");
+    const paymentStatus = document.getElementById("paymentStatus");
+
+    function formatNaira(amount) {
+        return new Intl.NumberFormat("en-NG", {
+            style: "currency",
+            currency: "NGN",
+            minimumFractionDigits: 2
+        }).format(amount);
+    }
+
+    async function loadWallet() {
+        if (!supabaseClient) {
+            walletBalanceElement.textContent = "Unavailable";
+            console.error("Supabase client is not configured.");
+            return;
+        }
+
+        const { data, error } = await supabaseClient.auth.getSession();
+
+        if (error || !data.session) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        const userId = data.session.user.id;
+
+        const { data: wallet, error: walletError } = await supabaseClient
+            .from("wallets")
+            .select("balance_kobo, currency")
+            .eq("user_id", userId)
+            .maybeSingle();
+
+        if (walletError) {
+            console.error("Wallet loading error:", walletError);
+            walletBalanceElement.textContent = "Unable to load";
+            return;
+        }
+
+        const balanceKobo = Number(wallet?.balance_kobo || 0);
+        walletBalanceElement.textContent = formatNaira(balanceKobo / 100);
+    }
+
+    document.querySelectorAll(".amount-option").forEach(button => {
+        button.addEventListener("click", () => {
+            amountInput.value = button.dataset.amount;
+
+            document.querySelectorAll(".amount-option").forEach(option => {
+                option.classList.remove("active");
+            });
+
+            button.classList.add("active");
+        });
+    });
+
+    amountInput.addEventListener("input", () => {
+        document.querySelectorAll(".amount-option").forEach(option => {
+            option.classList.remove("active");
+        });
+    });
+
+    loadWallet();
+</script>
+
+</body>
+</html>
