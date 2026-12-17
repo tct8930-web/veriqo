@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -758,7 +759,7 @@ function showPaymentMessage(message, type = "") {
 async function loadWallet() {
     const { data: wallet, error } = await supabaseClient
         .from("wallets")
-        .select("balance_kobc, currency")
+        .select("balance_kobo, currency")
         .eq("user_id", currentUser.id)
         .maybeSingle();
 
@@ -774,7 +775,7 @@ async function loadWallet() {
         return;
     }
 
-    const balanceNaira = Number(wallet.balance_kobc) / 100;
+    const balanceNaira = Number(wallet.balance_kobo) / 100;
 
     document.getElementById("walletBalance").textContent =
         nairaFormatter.format(balanceNaira);
