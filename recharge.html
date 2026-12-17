@@ -38,7 +38,7 @@
             font-family: "DM Sans", sans-serif;
             background: var(--cotton);
             color: var(--text);
-            padding-bottom: 90px;
+            padding-bottom: 95px;
         }
 
         a {
@@ -46,8 +46,11 @@
             color: inherit;
         }
 
-        button {
+        button, input {
             font: inherit;
+        }
+
+        button {
             cursor: pointer;
         }
 
@@ -98,7 +101,7 @@
         .container {
             max-width: 900px;
             margin: auto;
-            padding: 30px 20px;
+            padding: 32px 20px;
         }
 
         .welcome {
@@ -114,7 +117,7 @@
             margin-bottom: 9px;
         }
 
-        h1, h2 {
+        h1, h2, h3 {
             font-family: "Playfair Display", serif;
             color: var(--navy);
         }
@@ -131,12 +134,25 @@
         }
 
         .wallet-card {
+            position: relative;
+            overflow: hidden;
             background: linear-gradient(135deg,var(--navy-dark),var(--navy));
             color: white;
-            padding: 27px;
-            border-radius: 23px;
+            padding: 29px;
+            border-radius: 24px;
             box-shadow: var(--shadow);
-            margin-bottom: 25px;
+            margin-bottom: 27px;
+        }
+
+        .wallet-card::after {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 50%;
+            right: -55px;
+            top: -80px;
         }
 
         .wallet-label {
@@ -146,50 +162,51 @@
         }
 
         .wallet-balance {
-            font-size: 34px;
+            font-size: 36px;
             font-weight: 700;
+            letter-spacing: -1px;
         }
 
         .wallet-note {
             color: #C3CBD4;
             font-size: 12px;
-            margin-top: 9px;
+            margin-top: 10px;
+        }
+
+        .wallet-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+            padding-top: 17px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            font-size: 12px;
+            color: #D5D9DE;
+        }
+
+        .wallet-icon {
+            font-size: 23px;
         }
 
         .panel {
             background: var(--white);
             border: 1px solid var(--border);
             border-radius: 22px;
-            padding: 25px;
+            padding: 26px;
             margin-bottom: 22px;
+            box-shadow: 0 5px 20px rgba(36,52,71,0.035);
         }
 
         .panel h2 {
             font-size: 24px;
-            margin-bottom: 9px;
+            margin-bottom: 8px;
         }
 
         .panel-description {
             color: var(--muted);
             font-size: 13px;
             line-height: 1.7;
-            margin-bottom: 20px;
-        }
-
-        .notice {
-            background: var(--soft-gold);
-            border: 1px solid #DCCBB3;
-            border-radius: 14px;
-            padding: 16px;
-            color: var(--navy);
-            font-size: 13px;
-            line-height: 1.7;
-            margin-bottom: 20px;
-        }
-
-        .notice strong {
-            display: block;
-            margin-bottom: 5px;
+            margin-bottom: 22px;
         }
 
         .amount-label {
@@ -209,57 +226,160 @@
             color: var(--navy);
             outline: none;
             font-size: 17px;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         .amount-input:focus {
             border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(185,154,114,0.12);
         }
 
         .amount-options {
             display: grid;
             grid-template-columns: repeat(3,1fr);
             gap: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         .amount-option {
             border: 1px solid var(--border);
             border-radius: 11px;
-            padding: 12px 5px;
+            padding: 13px 5px;
             background: var(--cotton);
             color: var(--navy);
             font-weight: 700;
+            transition: 0.2s;
         }
 
+        .amount-option:hover,
         .amount-option.active {
             background: var(--navy);
             border-color: var(--navy);
             color: white;
         }
 
-        .payment-button {
-            width: 100%;
-            border: none;
-            border-radius: 13px;
-            padding: 16px;
-            background: var(--gold);
-            color: var(--navy-dark);
-            font-weight: 700;
-            font-size: 14px;
-            opacity: 0.8;
-            cursor: not-allowed;
+        .section-heading {
+            margin-bottom: 15px;
         }
 
-        .payment-status {
-            display: none;
-            margin-top: 15px;
-            padding: 13px;
-            border-radius: 12px;
+        .section-heading h2 {
+            font-size: 23px;
+            margin-bottom: 6px;
+        }
+
+        .section-heading p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-top: 13px;
+            background: #FFFEFC;
+        }
+
+        .method-icon {
+            width: 49px;
+            height: 49px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
             background: var(--soft-gold);
             color: var(--navy);
-            font-size: 13px;
+            font-size: 23px;
+        }
+
+        .method-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .method-details h3 {
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .method-details p {
+            font-size: 12px;
             line-height: 1.6;
+            color: var(--muted);
+        }
+
+        .method-status {
+            display: inline-block;
+            white-space: nowrap;
+            background: var(--soft-gold);
+            color: var(--navy);
+            padding: 7px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .payment-notice {
+            display: flex;
+            gap: 12px;
+            padding: 17px;
+            border-radius: 15px;
+            background: var(--soft-gold);
+            border: 1px solid #DCCBB3;
+            margin-top: 20px;
+        }
+
+        .notice-icon {
+            font-size: 19px;
+        }
+
+        .payment-notice strong {
+            display: block;
+            color: var(--navy);
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .payment-notice p {
+            color: var(--text);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .security-section {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 18px 5px 5px;
+        }
+
+        .security-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--cotton);
+            border-radius: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+        }
+
+        .security-section strong {
+            display: block;
+            color: var(--navy);
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .security-section p {
+            font-size: 11px;
+            line-height: 1.6;
+            color: var(--muted);
         }
 
         .back-link {
@@ -267,7 +387,7 @@
             color: var(--navy);
             font-size: 13px;
             font-weight: 700;
-            margin-top: 10px;
+            margin-top: 12px;
         }
 
         .footer {
@@ -315,15 +435,15 @@
             }
 
             .panel {
-                padding: 19px;
+                padding: 20px;
             }
 
             .wallet-card {
-                padding: 23px;
+                padding: 24px;
             }
 
             .wallet-balance {
-                font-size: 29px;
+                font-size: 31px;
             }
 
             .topbar-inner {
@@ -340,6 +460,32 @@
 
             .amount-option {
                 font-size: 12px;
+            }
+
+            .payment-method {
+                gap: 10px;
+                padding: 14px;
+            }
+
+            .method-icon {
+                width: 43px;
+                height: 43px;
+            }
+
+            .method-details h3 {
+                font-size: 15px;
+            }
+
+            .method-status {
+                font-size: 9px;
+                padding: 6px 7px;
+            }
+        }
+
+        @media(max-width:370px) {
+            .method-status {
+                white-space: normal;
+                text-align: center;
             }
         }
     </style>
@@ -363,31 +509,33 @@
     <section class="welcome">
         <div class="eyebrow">VERIQO Wallet</div>
         <h1>Recharge Wallet</h1>
-        <p>Manage your wallet and prepare to fund your verification services.</p>
+        <p>
+            Add funds to your VERIQO wallet and get ready to access
+            digital verification services.
+        </p>
     </section>
 
     <section class="wallet-card">
         <div class="wallet-label">Your Available Wallet Balance</div>
         <div class="wallet-balance" id="walletBalance">₦0.00</div>
-        <div class="wallet-note">Balance displayed in Nigerian naira.</div>
+        <div class="wallet-note">Your wallet balance in Nigerian naira.</div>
+
+        <div class="wallet-bottom">
+            <span>VERIQO DIGITAL WALLET</span>
+            <span class="wallet-icon">✦</span>
+        </div>
     </section>
 
     <section class="panel">
         <h2>Fund Your Wallet</h2>
 
         <p class="panel-description">
-            Choose an amount to see the planned recharge process.
+            Choose how much you would like to add to your VERIQO wallet.
         </p>
 
-        <div class="notice">
-            <strong>Payments are currently under testing.</strong>
-            VERIQO is not yet accepting wallet deposits. Do not send money
-            or make a payment through this page. Deposits will only become
-            spendable after secure payment verification and wallet crediting
-            have been completed.
-        </div>
-
-        <label class="amount-label" for="amount">Recharge Amount (₦)</label>
+        <label class="amount-label" for="amount">
+            Recharge Amount (₦)
+        </label>
 
         <input
             class="amount-input"
@@ -400,18 +548,80 @@
         >
 
         <div class="amount-options">
-            <button class="amount-option" type="button" data-amount="1000">₦1,000</button>
-            <button class="amount-option" type="button" data-amount="2000">₦2,000</button>
-            <button class="amount-option" type="button" data-amount="5000">₦5,000</button>
+            <button class="amount-option" type="button" data-amount="1000">
+                ₦1,000
+            </button>
+
+            <button class="amount-option" type="button" data-amount="2000">
+                ₦2,000
+            </button>
+
+            <button class="amount-option" type="button" data-amount="5000">
+                ₦5,000
+            </button>
         </div>
 
-        <button class="payment-button" type="button" id="paymentButton" disabled>
-            Payments Coming Soon
-        </button>
+        <div class="section-heading">
+            <h2>Payment Methods</h2>
+            <p>Select your preferred payment method when funding becomes available.</p>
+        </div>
 
-        <div class="payment-status" id="paymentStatus"></div>
+        <div class="payment-method">
+            <div class="method-icon">▤</div>
 
-        <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+            <div class="method-details">
+                <h3>Bank Transfer</h3>
+                <p>
+                    Fund your wallet through a verified bank transfer.
+                </p>
+            </div>
+
+            <span class="method-status">Coming Soon</span>
+        </div>
+
+        <div class="payment-method">
+            <div class="method-icon">▣</div>
+
+            <div class="method-details">
+                <h3>Card Payment</h3>
+                <p>
+                    Pay securely using your debit or credit card.
+                </p>
+            </div>
+
+            <span class="method-status">Coming Soon</span>
+        </div>
+
+        <div class="payment-notice">
+            <div class="notice-icon">ⓘ</div>
+
+            <div>
+                <strong>Payments are currently under testing.</strong>
+                <p>
+                    VERIQO is not yet accepting wallet deposits.
+                    Do not send money or make payments through this page.
+                    Bank transfers and card payments will become available
+                    only after secure payment verification and wallet
+                    crediting have been completed.
+                </p>
+            </div>
+        </div>
+
+        <div class="security-section">
+            <div class="security-icon">♧</div>
+
+            <div>
+                <strong>Your security matters</strong>
+                <p>
+                    Wallet deposits will only be credited after successful
+                    payment confirmation.
+                </p>
+            </div>
+        </div>
+
+        <a href="dashboard.html" class="back-link">
+            ← Back to Dashboard
+        </a>
     </section>
 
 </main>
@@ -452,7 +662,6 @@
 
     const walletBalanceElement = document.getElementById("walletBalance");
     const amountInput = document.getElementById("amount");
-    const paymentStatus = document.getElementById("paymentStatus");
 
     function formatNaira(amount) {
         return new Intl.NumberFormat("en-NG", {
@@ -491,6 +700,7 @@
         }
 
         const balanceKobo = Number(wallet?.balance_kobo || 0);
+
         walletBalanceElement.textContent = formatNaira(balanceKobo / 100);
     }
 
